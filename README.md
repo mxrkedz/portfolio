@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+The portfolio of John Mark Pabelico, built with Next.js, Tailwind CSS and
+Vercel Blob.
 
-First, run the development server:
+## Run it locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs without any values. The contact form, event photos and admin
+area need them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Used for |
+| --- | --- |
+| `GMAIL_USER` | Address that sends and receives contact messages |
+| `GMAIL_PASS` | Gmail app password for that address |
+| `BLOB_READ_WRITE_TOKEN` | Storing events and photos in Vercel Blob |
+| `ADMIN_PASSWORD` | Signing in at `/admin` |
+| `ADMIN_SESSION_SECRET` | Signing the admin session cookie (long random text) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| Path | Contents |
+| --- | --- |
+| `app/` | Pages, API routes and the admin area |
+| `components/` | Home page sections, layout and UI controls |
+| `components/Projects.tsx` | The project list |
+| `lib/` | Events storage, admin sign-in, social links |
 
-To learn more about Next.js, take a look at the following resources:
+Events are added at `/admin`. An event appears on the home page once it has a
+photo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `main` deploys to Vercel. Set the variables above in the Vercel
+project, then redeploy after changing any of them.
