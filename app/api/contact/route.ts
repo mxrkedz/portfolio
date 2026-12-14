@@ -4,10 +4,20 @@ import nodemailer from 'nodemailer';
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+const MAX_LENGTH = { name: 100, email: 200, subject: 200, message: 5000 };
+
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => null);
-    const { name, email, subject, message } = body ?? {};
+    const { name, email, subject, message, website } = body ?? {};
+
+    // People never see the website field, so only bots fill it in.
+    if (website) {
+      return NextResponse.json(
+        { message: 'Email sent successfully' },
+        { status: 200 }
+      );
+    }
 
     if (
       ![name, email, subject, message].every(
@@ -18,6 +28,12 @@ export async function POST(req: Request) {
         { error: 'All fields are required' },
         { status: 400 }
       );
+    }
+
+    if (
+      Object.entries(MAX_LENGTH).some(([key, max]) => body[key].length > max)
+    ) {
+      return NextResponse.json({ error: 'Message too long' }, { status: 400 });
     }
 
     const transporter = nodemailer.createTransport({

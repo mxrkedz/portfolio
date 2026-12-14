@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: 'Portfolio - John Mark Pabelico',
   description: 
     'Portfolio of a full stack web developer and freelance event production crew member.',
+  openGraph: {
+    type: 'website',
+    siteName: 'John Mark Pabelico',
+  },
+  twitter: { card: 'summary_large_image', creator: '@mxrkedz' },
 };
 
 export default function RootLayout({

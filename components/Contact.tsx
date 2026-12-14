@@ -99,6 +99,15 @@ export function Contact() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-6">
+                {/* Honeypot for spam bots. */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label
@@ -110,6 +119,7 @@ export function Contact() {
                     <Input
                       id="name"
                       name="name"
+                      maxLength={100}
                       placeholder="John Doe"
                       required
                       className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
@@ -125,6 +135,7 @@ export function Contact() {
                     <Input
                       id="email"
                       name="email"
+                      maxLength={200}
                       type="email"
                       placeholder="john@example.com"
                       required
@@ -143,6 +154,7 @@ export function Contact() {
                   <Input
                     id="subject"
                     name="subject"
+                      maxLength={200}
                     placeholder="Project Inquiry"
                     required
                     className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
@@ -159,6 +171,7 @@ export function Contact() {
                   <Textarea
                     id="message"
                     name="message"
+                      maxLength={5000}
                     placeholder="Tell me about your project..."
                     className="min-h-[150px] bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none"
                     required
