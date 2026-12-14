@@ -8,13 +8,26 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { socials } from '@/lib/socials';
 
+const focusOnMount = (node: HTMLElement | null) => node?.focus();
+
+// `required` lets a spaces-only value through; the API rejects it.
+function rejectBlank({
+  currentTarget: field,
+}: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  field.setCustomValidity(
+    field.value && !field.value.trim() ? 'Please enter some text.' : ''
+  );
+}
+
 export function Contact() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [sentBefore, setSentBefore] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isLoading) return;
     setIsLoading(true);
     setHasError(false);
 
@@ -79,7 +92,12 @@ export function Contact() {
           </div>
           <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/20 p-8 shadow-2xl">
             {isSuccess ? (
-              <div className="flex h-full flex-col items-center justify-center text-center space-y-4 py-12">
+              <div
+              ref={focusOnMount}
+              tabIndex={-1}
+              role="status"
+              className="flex h-full flex-col items-center justify-center text-center space-y-4 py-12 outline-none"
+            >
                 <div className="rounded-full bg-emerald-500/10 p-4 text-emerald-500">
                   <Send className="h-8 w-8" />
                 </div>
@@ -90,7 +108,10 @@ export function Contact() {
                   Thanks for reaching out. I&apos;ll get back to you shortly.
                 </p>
                 <Button
-                  onClick={() => setIsSuccess(false)}
+                  onClick={() => {
+                    setIsSuccess(false);
+                    setSentBefore(true);
+                  }}
                   variant="outline"
                   className="mt-4 border-zinc-100 dark:border-zinc-700 text-zinc-800 dark:text-zinc-300"
                 >
@@ -98,7 +119,7 @@ export function Contact() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-6">
+              <form method="post" onSubmit={onSubmit} className="space-y-6">
                 {/* Honeypot for spam bots. */}
                 <input
                   type="text"
@@ -119,10 +140,13 @@ export function Contact() {
                     <Input
                       id="name"
                       name="name"
+                      autoComplete="name"
+                      autoFocus={sentBefore}
+                      onChange={rejectBlank}
                       maxLength={100}
                       placeholder="John Doe"
                       required
-                      className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
+                      className="bg-white dark:bg-zinc-950"
                     />
                   </div>
                   <div className="space-y-2">
@@ -135,11 +159,12 @@ export function Contact() {
                     <Input
                       id="email"
                       name="email"
-                      maxLength={200}
+                      autoComplete="email"
+                    maxLength={200}
                       type="email"
                       placeholder="john@example.com"
                       required
-                      className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
+                      className="bg-white dark:bg-zinc-950"
                     />
                   </div>
                 </div>
@@ -154,10 +179,11 @@ export function Contact() {
                   <Input
                     id="subject"
                     name="subject"
-                      maxLength={200}
+                    onChange={rejectBlank}
+                    maxLength={200}
                     placeholder="Project Inquiry"
                     required
-                    className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
+                    className="bg-white dark:bg-zinc-950"
                   />
                 </div>
 
@@ -171,9 +197,10 @@ export function Contact() {
                   <Textarea
                     id="message"
                     name="message"
-                      maxLength={5000}
+                    onChange={rejectBlank}
+                    maxLength={5000}
                     placeholder="Tell me about your project..."
-                    className="min-h-[150px] bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 focus:border-cyan-400 focus:ring-cyan-400/20 text-zinc-900 dark:text-zinc-200 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 resize-none"
+                    className="min-h-[150px] bg-white dark:bg-zinc-950 resize-none"
                     required
                   />
                 </div>
@@ -185,7 +212,7 @@ export function Contact() {
                   </p>
                 )}
 
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full" aria-disabled={isLoading}>
                   {isLoading ? 'Sending...' : 'Send Message'}
                 </Button>
               </form>

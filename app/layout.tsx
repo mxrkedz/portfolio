@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { siteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme-provider';
 
 const jetbrainsMono = JetBrains_Mono({
@@ -9,6 +10,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Portfolio - John Mark Pabelico',
   description: 
     'Portfolio of a full stack web developer and freelance event production crew member.',

@@ -5,7 +5,7 @@ import { socials } from '@/lib/socials';
 export function Footer() {
   return (
     <footer className="w-full bg-zinc-950 border-t border-zinc-800">
-      <div className="mx-auto max-w-7xl px-6 py-12 md:py-16 lg:px-8">
+      <div className="container mx-auto px-6 py-12 md:py-16 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
             <Image

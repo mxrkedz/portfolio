@@ -7,11 +7,11 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-white dark:bg-zinc-950 pt-16 md:pt-24 lg:pt-32 pb-16 md:pb-24 lg:pb-32"
+      className="relative flex min-h-[calc(100svh-3.5rem)] w-full items-center overflow-hidden bg-white dark:bg-zinc-950 py-16"
     >
       <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      <div className="container relative z-10 mx-auto px-6 lg:px-8">
-        <div className="grid items-center justify-items-center gap-12 lg:grid-cols-2 lg:gap-8">
+      <div className="container relative z-10 mx-auto w-full px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col justify-center space-y-8 text-center lg:text-left">
             <div className="space-y-4">
               <div className="mx-auto lg:mx-0 flex w-fit items-center gap-2 rounded-full border border-green-600 bg-green-50/50 dark:border-zinc-800 dark:bg-zinc-900/50 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400 pointer-events-none">
@@ -24,7 +24,7 @@ export function Hero() {
               <p className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">
                 Hi, I&apos;m
               </p>
-              <h1 className="text-4xl font-bold tracking-tighter text-zinc-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 sm:text-5xl xl:text-6xl/none">
+              <h1 className="mx-auto w-fit lg:mx-0 text-4xl font-bold tracking-tighter text-zinc-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
                 John Mark Pabelico
               </h1>
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">

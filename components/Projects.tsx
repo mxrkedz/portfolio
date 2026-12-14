@@ -4,6 +4,9 @@ import { ArrowUpRight, FolderGit2 } from 'lucide-react';
 import { IconBrandGithub } from '@tabler/icons-react';
 import { Badge } from '@/components/ui/badge';
 
+const linkClass =
+  'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors';
+
 export function Projects() {
   const projects = [
     {
@@ -33,10 +36,7 @@ export function Projects() {
         'Hugging Face',
       ],
 
-      links: {
-        demo: 'https://tlex-taupe.vercel.app/',
-        github: 'https://github.com/mcodog/Langly',
-      },
+      links: {},
     },
     {
       title: 'Mokidex',
@@ -101,30 +101,6 @@ export function Projects() {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                {(project.links.demo || project.links.github) && (
-                  <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 flex items-center justify-center gap-4 [@media(hover:none)]:items-end [@media(hover:none)]:justify-end [@media(hover:none)]:bg-transparent [@media(hover:none)]:p-3 [@media(hover:none)]:opacity-100">
-                    {project.links.demo && (
-                      <Link
-                        href={project.links.demo}
-                        target="_blank"
-                        className="rounded-full bg-white p-3 text-zinc-950 border border-zinc-300 shadow-lg transition-transform hover:scale-110 hover:bg-cyan-400"
-                        title="View Live Demo"
-                      >
-                        <ArrowUpRight className="h-5 w-5" />
-                      </Link>
-                    )}
-                    {project.links.github && (
-                      <Link
-                        href={project.links.github}
-                        target="_blank"
-                        className="rounded-full bg-zinc-100 dark:bg-zinc-950 p-3 text-zinc-950 dark:text-white border border-zinc-300 dark:border-zinc-700 transition-transform hover:scale-110 hover:border-cyan-400 hover:text-cyan-400"
-                        title="View Source Code"
-                      >
-                        <IconBrandGithub className="h-5 w-5" />
-                      </Link>
-                    )}
-                  </div>
-                )}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex-1 space-y-4">
@@ -146,15 +122,40 @@ export function Projects() {
                     ))}
                   </div>
                 </div>
-                {project.links.caseStudy && (
-                  <div className="mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
-                    <Link
-                      href={project.links.caseStudy}
-                      className="inline-flex items-center text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
-                    >
-                      Read Case Study
-                      <ArrowUpRight className="ml-1 h-3 w-3" />
-                    </Link>
+                {Object.keys(project.links).length > 0 && (
+                  <div className="mt-8 flex flex-wrap gap-x-6 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+                    {project.links.demo && (
+                      <Link
+                        href={project.links.demo}
+                        target="_blank"
+                        aria-label={`Live demo of ${project.title}`}
+                        className={linkClass}
+                      >
+                        Live demo
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {project.links.github && (
+                      <Link
+                        href={project.links.github}
+                        target="_blank"
+                        aria-label={`Source code of ${project.title}`}
+                        className={linkClass}
+                      >
+                        <IconBrandGithub className="h-4 w-4" />
+                        Source code
+                      </Link>
+                    )}
+                    {project.links.caseStudy && (
+                      <Link
+                        href={project.links.caseStudy}
+                        aria-label={`Read case study: ${project.title}`}
+                        className={linkClass}
+                      >
+                        Read case study
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    )}
                   </div>
                 )}
               </div>

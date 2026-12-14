@@ -3,6 +3,8 @@ import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { buttonVariants } from '@/components/ui/button';
 
+export const metadata = { title: 'Page not found - John Mark Pabelico' };
+
 export default function NotFound() {
   return (
     <>

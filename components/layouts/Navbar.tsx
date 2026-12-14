@@ -17,6 +17,13 @@ import { cn } from '@/lib/utils';
 
 export default function Navbar({ showEvents }: { showEvents?: boolean }) {
   const { setTheme, theme } = useTheme();
+  // Section chosen in the mobile menu; focus moves into it instead of back to the toggle.
+  const chosen = React.useRef<HTMLElement | null>(null);
+  const choose = (href: string) => {
+    const section = document.getElementById(href.split('#')[1]);
+    if (section) section.tabIndex = -1;
+    chosen.current = section;
+  };
   const navLinks = [
     { name: 'Home', href: '/#home' },
     { name: 'About', href: '/#about' },
@@ -26,7 +33,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-14 items-center justify-between px-4">
+      <div className="container mx-auto flex h-14 items-center justify-between px-6 lg:px-8">
         {/* Logo */}
         <div className="flex items-center">
           <Link
@@ -99,6 +106,11 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
+              finalFocus={() => {
+                const section = chosen.current;
+                chosen.current = null;
+                return section ?? true;
+              }}
               className="w-56 dark:bg-zinc-950 dark:border-zinc-800"
             >
               {navLinks.map((link) => (
@@ -106,6 +118,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                   key={link.name}
                   className="cursor-pointer"
                   render={<Link href={link.href} />}
+                  onClick={() => choose(link.href)}
                 >
                   {link.name}
                 </DropdownMenuItem>
@@ -116,6 +129,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                   'w-full cursor-pointer justify-center font-bold focus:bg-primary/80 focus:text-primary-foreground'
                 )}
                 render={<Link href="/#contact" />}
+                onClick={() => choose('/#contact')}
               >
                 Contact Me
               </DropdownMenuItem>
