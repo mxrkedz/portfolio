@@ -60,6 +60,11 @@ export function About() {
                 have a creative background in graphic design and video editing,
                 allowing me to bridge the gap between design and engineering.
               </p>
+
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Alongside development, I work as a freelancer on production
+                events.
+              </p>
             </div>
             <div className="pt-4">
               <Link href="#contact" className={buttonVariants({ size: 'lg' })}>

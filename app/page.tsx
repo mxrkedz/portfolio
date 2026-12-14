@@ -4,14 +4,19 @@ import { Hero } from '@/components/Hero';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { Projects } from '@/components/Projects';
+import { Events } from '@/components/Events';
+import { getEvents } from '@/lib/events';
 
-export default function Page() {
+export default async function Page() {
+  const events = (await getEvents()).filter((event) => event.photos.length);
+
   return (
     <>
-      <Navbar />
+      <Navbar showEvents={events.length > 0} />
       <Hero />
       <About />
       <Projects />
+      <Events events={events} />
       <Contact />
       <Footer />
     </>

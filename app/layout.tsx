@@ -10,7 +10,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Portfolio - John Mark Pabelico',
-  description: 'Personal portfolio website showcasing projects and skills.',
+  description: 
+    'Portfolio of a full stack web developer and freelance event production crew member.',
 };
 
 export default function RootLayout({

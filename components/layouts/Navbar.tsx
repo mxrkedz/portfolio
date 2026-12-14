@@ -15,12 +15,13 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
-export default function Navbar() {
+export default function Navbar({ showEvents }: { showEvents?: boolean }) {
   const { setTheme, theme } = useTheme();
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
+    { name: 'Home', href: '/#home' },
+    { name: 'About', href: '/#about' },
+    { name: 'Projects', href: '/#projects' },
+    ...(showEvents ? [{ name: 'Events', href: '/#events' }] : []),
   ];
 
   return (
@@ -70,7 +71,7 @@ export default function Navbar() {
           </Button>
 
           <Link
-            href="#contact"
+            href="/#contact"
             className={cn(buttonVariants({ size: 'lg' }), 'font-bold')}
           >
             Contact Me
@@ -111,7 +112,7 @@ export default function Navbar() {
               ))}
               <DropdownMenuItem
                 className="cursor-pointer font-bold"
-                render={<Link href="#contact" />}
+                render={<Link href="/#contact" />}
               >
                 <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-transparent bg-clip-text">
                   Contact Me

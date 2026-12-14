@@ -32,8 +32,8 @@ export function Hero() {
               </h2>
               <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed mx-auto lg:mx-0">
                 I craft modern, responsive web applications with a focus on
-                clean design and seamless user experiences. Let&apos;s build
-                something amazing together!
+                clean design and seamless user experiences. I also freelance
+                in event production. Let&apos;s build something amazing together!
               </p>
             </div>
             <div className="flex flex-col gap-3 min-[400px]:flex-row justify-center lg:justify-start">
