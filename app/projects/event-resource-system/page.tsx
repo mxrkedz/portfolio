@@ -95,7 +95,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="w-full border-b border-zinc-200 py-16 even:bg-zinc-100 md:py-24 dark:border-zinc-800 dark:even:bg-[#1a1a1a]">
+    <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
       <div className="container mx-auto space-y-12 px-6 lg:px-8">
         <div className="space-y-4">
           <SectionHeading>{title}</SectionHeading>
@@ -110,7 +110,7 @@ export default function EventResourceSystemPage() {
   return (
     <>
       <Navbar />
-      <main id="main" tabIndex={-1} className="leading-relaxed">
+      <main id="main" tabIndex={-1} className="alternate leading-relaxed">
         <div className="relative w-full overflow-hidden border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
           <div className="container relative mx-auto space-y-6 px-6 lg:px-8">

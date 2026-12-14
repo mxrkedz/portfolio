@@ -78,6 +78,18 @@
   --ring: var(--color-cyan-400);
 }
 
+/* Shades every other section. Unlayered, so it beats the sections' own
+   background utilities. The darker grey keeps small text readable. */
+.alternate > section:nth-child(even) {
+  background-color: var(--color-zinc-100);
+  --muted-foreground: var(--color-zinc-600);
+}
+
+.dark .alternate > section:nth-child(even) {
+  background-color: #1a1a1a;
+  --muted-foreground: oklch(0.705 0.015 286.067);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring;

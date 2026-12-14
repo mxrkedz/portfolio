@@ -34,8 +34,13 @@ export function ScreenshotCarousel({ shots }: { shots: Screenshot[] }) {
         }
         className="flex snap-x snap-mandatory overflow-x-auto rounded-lg border border-zinc-200 bg-white [scrollbar-width:none] motion-safe:scroll-smooth dark:border-zinc-800 dark:bg-zinc-900"
       >
-        {shots.map((shot) => (
-          <li key={shot.src} className="w-full shrink-0 snap-center">
+        {shots.map((shot, i) => (
+          <li
+            key={shot.src}
+            // Keeps Tab from jumping to a slide that is off screen.
+            inert={i !== index}
+            className="w-full shrink-0 snap-center"
+          >
             <figure>
               {/* One frame for every shape, so nothing jumps between slides. */}
               <a

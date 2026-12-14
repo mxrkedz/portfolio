@@ -35,7 +35,7 @@ export default async function Page() {
       <main
         id="main"
         tabIndex={-1}
-        className="[&>section:nth-child(even)]:bg-zinc-100 dark:[&>section:nth-child(even)]:bg-[#1a1a1a]"
+        className="alternate"
       >
         <Hero />
         <About />

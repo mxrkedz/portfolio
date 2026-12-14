@@ -75,7 +75,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
             onPointerCancel={() => {
               swipeStart.current = null;
             }}
-            className="h-auto max-h-[80vh] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
+            className="mx-auto h-auto max-h-[calc(100dvh-7rem)] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
           />
         )}
         {/* Fetch the neighbours so stepping through doesn't wait. */}

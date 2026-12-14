@@ -1,7 +1,7 @@
 import { SectionHeading } from '@/components/SectionHeading';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { IconBrandGithub } from '@tabler/icons-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -86,19 +86,17 @@ export function Projects() {
               >
                 <div
                 className={cn(
-                  'relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950',
+                  // The cover art's own background, so no edge shows around it.
+                  'relative aspect-video w-full overflow-hidden bg-[#09090b]',
                   single && 'lg:w-1/2 lg:shrink-0'
                 )}
               >
-                  <div className="absolute inset-0 bg-zinc-200/50 dark:bg-zinc-800/50 flex items-center justify-center text-zinc-400 dark:text-zinc-700">
-                    <FolderGit2 className="w-12 h-12 opacity-20" />
-                  </div>
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* Mouse shortcut to the links below, so hidden from touch,
                       keyboard and screen readers. */}

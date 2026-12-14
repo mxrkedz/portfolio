@@ -13,7 +13,7 @@ export function Footer() {
               alt=""
               width={24}
               height={24}
-              className="h-6 w-6 invert"
+              className="h-6 w-6 object-contain invert"
             />
             <span className="text-lg font-bold tracking-tight text-zinc-100">
               MXRKEDZ

@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: event.description || `Photos from ${event.name}.`,
     // Only when there is a cover, so the site-wide preview image stays otherwise.
     ...(event.coverPhoto && {
-      openGraph: { images: [event.coverPhoto.url] },
+      openGraph: {
+        // Setting openGraph replaces the root one, so repeat these two.
+        type: 'website',
+        siteName: 'John Mark Pabelico',
+        images: [event.coverPhoto.url],
+      },
     }),
   };
 }
