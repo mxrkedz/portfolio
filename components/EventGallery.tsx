@@ -5,8 +5,19 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Photo } from '@/lib/events';
+import { cn } from '@/lib/utils';
 
-export function EventGallery({ photos, name }: { photos: Photo[]; name: string }) {
+const isWide = (photo: Photo) => photo.width >= photo.height;
+
+export function EventGallery({
+  photos: uploaded,
+  name,
+}: {
+  photos: Photo[];
+  name: string;
+}) {
+  // Same order as on screen, so Next in the viewer goes where you would expect.
+  const photos = [...uploaded].sort((a, b) => +isWide(b) - +isWide(a));
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -17,29 +28,48 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        {photos.map((item, i) => (
-          <li key={item.pathname}>
-            <button
-              type="button"
-              onClick={() => {
-                setIndex(i);
-                setOpen(true);
-                dialog.current?.showModal();
-              }}
-              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-lg border"
-            >
-              <Image
-                src={item.url}
-                alt={`${name}, photo ${i + 1}`}
-                fill
-                sizes="(min-width: 1536px) 480px, (min-width: 1024px) 33vw, 50vw"
-                className="object-cover"
-              />
-            </button>
-          </li>
+      {/* Landscape and portrait photos get their own rows, so none is cropped
+          to fit the other's shape. */}
+      <div className="space-y-4">
+        {[true, false].map((wide) => (
+          <ul
+            key={String(wide)}
+            className={cn(
+              'grid items-start gap-4 empty:hidden',
+              wide ? 'sm:grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'
+            )}
+          >
+            {photos.map((item, i) =>
+              isWide(item) === wide ? (
+                <li key={item.pathname}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIndex(i);
+                      setOpen(true);
+                      dialog.current?.showModal();
+                    }}
+                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    <Image
+                      src={item.url}
+                      alt={`${name}, photo ${i + 1}`}
+                      fill
+                      sizes={
+                        wide
+                          ? '(min-width: 640px) 50vw, 100vw'
+                          : '(min-width: 1024px) 25vw, 50vw'
+                      }
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </button>
+                </li>
+              ) : null
+            )}
+          </ul>
         ))}
-      </ul>
+      </div>
 
       <dialog
         ref={dialog}
@@ -75,7 +105,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
             onPointerCancel={() => {
               swipeStart.current = null;
             }}
-            className="mx-auto h-auto max-h-[calc(100dvh-7rem)] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
+            className="mx-auto h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
           />
         )}
         {/* Fetch the neighbours so stepping through doesn't wait. */}
