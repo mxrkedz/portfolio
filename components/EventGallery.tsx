@@ -9,6 +9,7 @@ import type { Photo } from '@/lib/events';
 export function EventGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const swipeStart = useRef<number | null>(null);
   const photo = photos[index];
   const step = (by: number) =>
     setIndex((i) => (i + by + photos.length) % photos.length);
@@ -24,7 +25,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
                 setIndex(i);
                 dialog.current?.showModal();
               }}
-              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-sm border"
+              className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-lg border"
             >
               <Image
                 src={item.url}
@@ -48,7 +49,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
           if (event.key === 'ArrowLeft') step(-1);
           if (event.key === 'ArrowRight') step(1);
         }}
-        className="m-auto w-fit max-w-[95vw] bg-background p-3 text-foreground backdrop:bg-black/80"
+        className="m-auto w-fit max-w-[95vw] rounded-lg bg-background p-3 text-foreground backdrop:bg-black/80"
       >
         {photo && (
           <Image
@@ -58,7 +59,20 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
             width={photo.width}
             height={photo.height}
             sizes="95vw"
-            className="h-auto max-h-[80vh] w-auto max-w-full"
+            draggable={false}
+            onPointerDown={(event) => {
+              swipeStart.current = event.clientX;
+            }}
+            onPointerUp={(event) => {
+              if (swipeStart.current === null) return;
+              const moved = event.clientX - swipeStart.current;
+              swipeStart.current = null;
+              if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1);
+            }}
+            onPointerCancel={() => {
+              swipeStart.current = null;
+            }}
+            className="h-auto max-h-[80vh] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
           />
         )}
         <div className="mt-3 flex items-center justify-between gap-4">
