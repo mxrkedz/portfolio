@@ -24,10 +24,12 @@ const screenshots = [
   {
     src: '/projects/event-resource-system/resources.png',
     caption: 'One list of everyone you book, with their approval level.',
+    background: '#ffffff',
   },
   {
     src: '/projects/event-resource-system/reports.png',
     caption: 'Live counts of applications, people and projects.',
+    background: '#ffffff',
   },
   {
     src: '/projects/event-resource-system/contract.png',
@@ -87,12 +89,15 @@ const card =
   'rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60';
 
 // A full-width band with the home page's container, heading and accent bar.
+// `bleed` goes below the container, edge to edge.
 function Section({
   title,
   children,
+  bleed,
 }: {
   title: string;
   children: React.ReactNode;
+  bleed?: React.ReactNode;
 }) {
   return (
     <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
@@ -102,6 +107,7 @@ function Section({
         </div>
         {children}
       </div>
+      {bleed && <div className="mt-12">{bleed}</div>}
     </section>
   );
 }
@@ -172,11 +178,14 @@ export default function EventResourceSystemPage() {
           </p>
         </Section>
 
-        <Section title="A look inside">
+        <Section
+          title="A look inside"
+          bleed={<ScreenshotCarousel shots={screenshots} />}
+        >
           <p className="text-sm text-muted-foreground">
-            Swipe or use the arrows. Select an image to open it full size.
+            Drag, swipe or use the arrows. Select the middle image to open it full
+            size.
           </p>
-          <ScreenshotCarousel shots={screenshots} />
         </Section>
 
         <Section title="How it works">
