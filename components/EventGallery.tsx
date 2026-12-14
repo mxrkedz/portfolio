@@ -5,19 +5,14 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Photo } from '@/lib/events';
-import { cn } from '@/lib/utils';
-
-const isWide = (photo: Photo) => photo.width >= photo.height;
 
 export function EventGallery({
-  photos: uploaded,
+  photos,
   name,
 }: {
   photos: Photo[];
   name: string;
 }) {
-  // Same order as on screen, so Next in the viewer goes where you would expect.
-  const photos = [...uploaded].sort((a, b) => +isWide(b) - +isWide(a));
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -28,48 +23,31 @@ export function EventGallery({
 
   return (
     <>
-      {/* Landscape and portrait photos get their own rows, so none is cropped
-          to fit the other's shape. */}
-      <div className="space-y-4">
-        {[true, false].map((wide) => (
-          <ul
-            key={String(wide)}
-            className={cn(
-              'grid items-start gap-4 empty:hidden',
-              wide ? 'sm:grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'
-            )}
-          >
-            {photos.map((item, i) =>
-              isWide(item) === wide ? (
-                <li key={item.pathname}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIndex(i);
-                      setOpen(true);
-                      dialog.current?.showModal();
-                    }}
-                    style={{ aspectRatio: `${item.width} / ${item.height}` }}
-                    className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-900"
-                  >
-                    <Image
-                      src={item.url}
-                      alt={`${name}, photo ${i + 1}`}
-                      fill
-                      sizes={
-                        wide
-                          ? '(min-width: 640px) 50vw, 100vw'
-                          : '(min-width: 1024px) 25vw, 50vw'
-                      }
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </button>
-                </li>
-              ) : null
-            )}
-          </ul>
+      {/* Every tile is the same square, whatever the photo's shape. The viewer
+          shows it whole. */}
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
+        {photos.map((item, i) => (
+          <li key={item.pathname}>
+            <button
+              type="button"
+              onClick={() => {
+                setIndex(i);
+                setOpen(true);
+                dialog.current?.showModal();
+              }}
+              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <Image
+                src={item.url}
+                alt={`${name}, photo ${i + 1}`}
+                fill
+                sizes="(min-width: 640px) 33vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <dialog
         ref={dialog}
