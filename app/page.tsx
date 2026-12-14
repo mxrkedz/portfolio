@@ -31,7 +31,12 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
       />
       <Navbar showEvents={events.length > 0} />
-      <main id="main" tabIndex={-1}>
+      {/* Every other section is shaded, whether or not Events is shown. */}
+      <main
+        id="main"
+        tabIndex={-1}
+        className="[&>section:nth-child(even)]:bg-zinc-100 dark:[&>section:nth-child(even)]:bg-[#1a1a1a]"
+      >
         <Hero />
         <About />
         <Projects />
