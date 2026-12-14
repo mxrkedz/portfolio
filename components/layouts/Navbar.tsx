@@ -16,7 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 
 export default function Navbar({ showEvents }: { showEvents?: boolean }) {
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   // Section chosen in the mobile menu; focus moves into it instead of back to the toggle.
   const chosen = React.useRef<HTMLElement | null>(null);
   const choose = (href: string) => {
@@ -54,11 +54,12 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             className="flex items-center gap-2 font-bold text-lg tracking-tighter"
           >
             <Image
-              src="/mxrkedz logo-black.svg"
-              alt="Logo"
+              src="/logo.png"
+              alt=""
               width={30}
               height={38}
               className="dark:invert"
+              loading="eager"
             />
             <span>MXRKEDZ</span>
           </Link>
@@ -83,7 +84,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
             className="text-zinc-800 dark:text-zinc-200"
           >
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -105,7 +106,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
           >
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

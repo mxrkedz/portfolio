@@ -24,7 +24,7 @@ export function Hero() {
               <p className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">
                 Hi, I&apos;m
               </p>
-              <h1 className="mx-auto w-fit lg:mx-0 text-4xl font-bold tracking-tighter text-zinc-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
+              <h1 className="mx-auto w-fit lg:mx-0 text-4xl font-bold tracking-tighter bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-cyan-400 dark:to-emerald-400 sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
                 John Mark Pabelico
               </h1>
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">

@@ -1,3 +1,4 @@
+import { SectionHeading } from '@/components/SectionHeading';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, FolderGit2 } from 'lucide-react';
@@ -31,15 +32,12 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-white dark:bg-zinc-950 py-24 border-b border-zinc-200 dark:border-zinc-800"
+      className="relative w-full bg-white dark:bg-zinc-950 py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800"
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="mb-16 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-              Projects
-            </h2>
-            <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+            <SectionHeading>Projects</SectionHeading>
             <p className="max-w-2xl text-muted-foreground text-lg">
               Things I have built.
             </p>
@@ -82,7 +80,7 @@ export function Projects() {
               <div
                 key={index}
                 className={cn(
-                  'group relative flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 hover:shadow-2xl hover:shadow-blue-900/10 dark:hover:shadow-cyan-900/10',
+                  'group relative flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 hover:shadow-2xl hover:shadow-cyan-900/10 dark:hover:shadow-cyan-900/10',
                   single && 'lg:flex-row'
                 )}
               >

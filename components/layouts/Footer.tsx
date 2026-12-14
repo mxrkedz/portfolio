@@ -9,8 +9,8 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
             <Image
-              src="/mxrkedz logo-black.svg"
-              alt="MXRKEDZ.DEV Logo"
+              src="/logo.png"
+              alt=""
               width={24}
               height={24}
               className="h-6 w-6 invert"
@@ -35,7 +35,7 @@ export function Footer() {
         <div className="mt-12 border-t border-zinc-900 pt-8">
           <p className="text-center text-xs leading-5 text-zinc-400">
             &copy; Copyright {new Date().getFullYear()}. Made by{' '}
-            <span className="font-bold underline">John Mark Pabelico</span>.
+            <span className="font-bold">John Mark Pabelico</span>.
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { SectionHeading } from '@/components/SectionHeading';
 import Link from 'next/link';
 import { ArrowRight, Code2, Database, Layout, Terminal } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
@@ -7,7 +8,7 @@ export function About() {
   const skills = [
     {
       category: 'Frontend',
-      icon: <Layout className="h-4 w-4 text-cyan-400" />,
+      icon: <Layout className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />,
       items: [
         'React.js',
         'Next.js',
@@ -19,28 +20,25 @@ export function About() {
     },
     {
       category: 'Backend',
-      icon: <Database className="h-4 w-4 text-emerald-400" />,
+      icon: <Database className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
       items: ['Node.js', 'Express.js', 'MongoDB', 'PHP', 'SQL'],
     },
     {
       category: 'Core & Tools',
-      icon: <Terminal className="h-4 w-4 text-purple-400" />,
+      icon: <Terminal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
       items: ['Java', 'C++', 'Git', 'Postman'],
     },
   ];
   return (
     <section
       id="about"
-      className="relative w-full bg-white dark:bg-zinc-950 py-24 border-b border-zinc-200 dark:border-zinc-800"
+      className="relative w-full bg-white dark:bg-zinc-950 py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800"
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div className="flex flex-col justify-center space-y-8">
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                About Me
-              </h2>
-              <div className="h-1 w-20 rounded bg-zinc-900 dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+              <SectionHeading>About Me</SectionHeading>
 
               <p className="text-muted-foreground text-lg leading-relaxed">
                 I am a{' '}
@@ -76,7 +74,7 @@ export function About() {
           <div className="space-y-8">
             <div className="space-y-2">
               <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <Code2 className="h-6 w-6 text-cyan-400" />
+                <Code2 className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />
                 Current Tech Stack
               </h3>
               <p className="text-muted-foreground">

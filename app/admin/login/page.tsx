@@ -10,7 +10,7 @@ export default function LoginPage() {
   const [error, action, pending] = useActionState(login, '');
 
   return (
-    <form action={action} className="max-w-xs space-y-4">
+    <form action={action} className="mx-auto max-w-xs space-y-4">
       <h1 className="text-3xl font-bold">Admin sign in</h1>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>

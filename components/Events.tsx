@@ -1,3 +1,4 @@
+import { SectionHeading } from '@/components/SectionHeading';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PortfolioEvent } from '@/lib/events';
@@ -9,14 +10,11 @@ export function Events({ events }: { events: PortfolioEvent[] }) {
   return (
     <section
       id="events"
-      className="w-full bg-white dark:bg-zinc-950 py-24 border-b border-zinc-200 dark:border-zinc-800"
+      className="w-full bg-white dark:bg-zinc-950 py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800"
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="mb-16 space-y-4">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-            Events
-          </h2>
-          <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+          <SectionHeading>Events</SectionHeading>
           <p className="max-w-2xl text-muted-foreground text-lg">
             Production events I&apos;ve worked on as a freelancer.
           </p>

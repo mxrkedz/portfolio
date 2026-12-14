@@ -1,3 +1,4 @@
+import { SectionHeading } from '@/components/SectionHeading';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -115,10 +116,7 @@ function Section({
     <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
       <div className="container mx-auto space-y-12 px-6 lg:px-8">
         <div className="space-y-4">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
-            {title}
-          </h2>
-          <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+          <SectionHeading>{title}</SectionHeading>
         </div>
         {children}
       </div>
@@ -145,7 +143,7 @@ export default function EventResourceSystemPage() {
               Personal project, tested as a pilot. Not yet used by a real
               company.
             </p>
-            <h1 className="w-fit text-4xl font-bold tracking-tighter text-zinc-900 sm:text-5xl xl:text-6xl dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 dark:bg-clip-text dark:text-transparent">
+            <h1 className="w-fit text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-cyan-400 dark:to-emerald-400">
               Event Resource System
             </h1>
             <p className="max-w-2xl text-lg text-muted-foreground md:text-xl/relaxed">

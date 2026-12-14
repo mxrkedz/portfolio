@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionHeading } from '@/components/SectionHeading';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Send } from 'lucide-react';
@@ -55,16 +56,13 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-white dark:bg-zinc-950 py-24"
+      className="relative w-full bg-white dark:bg-zinc-950 py-16 md:py-24"
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid gap-16 lg:grid-cols-2">
-          <div className="flex flex-col justify-between space-y-8">
+          <div className="flex flex-col space-y-8">
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                Let&apos;s Work Together
-              </h2>
-              <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+              <SectionHeading>Let&apos;s Work Together</SectionHeading>
               <p className="max-w-md text-zinc-700 dark:text-zinc-400 text-lg leading-relaxed">
                 Have a project in mind or just want to say hi? I&apos;m
                 currently open to new opportunities.
