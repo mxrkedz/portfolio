@@ -111,12 +111,13 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuItem
-                className="cursor-pointer font-bold"
+                className={cn(
+                  buttonVariants(),
+                  'w-full cursor-pointer justify-center font-bold focus:bg-primary/80 focus:text-primary-foreground'
+                )}
                 render={<Link href="/#contact" />}
               >
-                <span className="bg-gradient-to-r from-cyan-700 to-emerald-700 dark:from-cyan-400 dark:to-emerald-400 text-transparent bg-clip-text">
-                  Contact Me
-                </span>
+                Contact Me
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

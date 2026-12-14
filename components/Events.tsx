@@ -26,7 +26,7 @@ export function Events({ events }: { events: PortfolioEvent[] }) {
             <li key={event.slug}>
               <Link
                 href={`/events/${event.slug}`}
-                className="group block h-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                className="group block h-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
               >
                 <div className="relative aspect-video overflow-hidden">
                   <Image

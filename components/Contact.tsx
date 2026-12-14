@@ -77,7 +77,7 @@ export function Contact() {
               </div>
             </div>
           </div>
-          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/20 p-8 shadow-2xl">
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/20 p-8 shadow-2xl">
             {isSuccess ? (
               <div className="flex h-full flex-col items-center justify-center text-center space-y-4 py-12">
                 <div className="rounded-full bg-emerald-500/10 p-4 text-emerald-500">

@@ -88,7 +88,7 @@ export function About() {
               {skills.map((group, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border bg-white border-zinc-200 dark:bg-zinc-900/30 dark:border-zinc-800 p-6 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/50"
+                  className="rounded-lg border bg-white border-zinc-200 dark:bg-zinc-900/30 dark:border-zinc-800 p-6 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/50"
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <div className="rounded-lg bg-zinc-50 p-2 border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
