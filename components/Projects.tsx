@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen, FolderGit2 } from 'lucide-react';
 import { IconBrandGithub } from '@tabler/icons-react';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 type ProjectLinks = { demo?: string; github?: string; caseStudy?: string };
 
@@ -22,44 +23,10 @@ export function Projects() {
         caseStudy: '/projects/event-resource-system',
       },
     },
-    {
-      title: 'Taguig Linguistic Exchange',
-      description:
-        'A feature-rich language application boasting real-time chat, AI speech, and gamified progress tracking.',
-      image: '/TLEX.png',
-      tags: [
-        'React.js',
-        'Vite',
-        'Tailwind CSS',
-        'Node.js',
-        'Express.js',
-        'Supabase',
-        'JWT',
-        'Hugging Face',
-      ],
-
-      links: {},
-    },
-    {
-      title: 'Mokidex',
-      description:
-        'Mokidex is a specialized real-time market dashboard and portfolio tracker designed for the Moku ecosystem on the Ronin Network.',
-      image: '/Mokidex.png',
-      tags: [
-        'Next.js',
-        'Typescript',
-        'Tailwind CSS',
-        'Shadcn UI',
-        'Ronin GraphQL API',
-        'CoinGecko API',
-      ],
-
-      links: {
-        demo: 'https://mokidex.vercel.app/',
-        github: 'https://github.com/mxrkedz/mokidex',
-      },
-    },
   ];
+
+  // A lone card sits image-beside-text so it fills the row.
+  const single = projects.length === 1;
 
   return (
     <section
@@ -74,8 +41,7 @@ export function Projects() {
             </h2>
             <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
             <p className="max-w-2xl text-muted-foreground text-lg">
-              A collection of personal experiments and professional client
-              projects.
+              Things I have built.
             </p>
           </div>
 
@@ -86,7 +52,7 @@ export function Projects() {
             View All Archive
           </Button> */}
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className={cn('grid gap-8', !single && 'md:grid-cols-2')}>
           {projects.map((project, index) => {
             const { demo, github, caseStudy } = project.links as ProjectLinks;
             const actions = [
@@ -115,9 +81,17 @@ export function Projects() {
             return (
               <div
                 key={index}
-                className="group relative flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 hover:shadow-2xl hover:shadow-blue-900/10 dark:hover:shadow-cyan-900/10"
+                className={cn(
+                  'group relative flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 hover:shadow-2xl hover:shadow-blue-900/10 dark:hover:shadow-cyan-900/10',
+                  single && 'lg:flex-row'
+                )}
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+                <div
+                className={cn(
+                  'relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950',
+                  single && 'lg:w-1/2 lg:shrink-0'
+                )}
+              >
                   <div className="absolute inset-0 bg-zinc-200/50 dark:bg-zinc-800/50 flex items-center justify-center text-zinc-400 dark:text-zinc-700">
                     <FolderGit2 className="w-12 h-12 opacity-20" />
                   </div>
@@ -150,8 +124,8 @@ export function Projects() {
                     </div>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex-1 space-y-4">
+                <div className="flex flex-1 flex-col justify-center p-6">
+                  <div className={cn('space-y-4', !single && 'flex-1')}>
                     <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                       {project.title}
                     </h3>
