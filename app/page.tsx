@@ -17,7 +17,7 @@ const person = {
   jobTitle: 'Full Stack Web Developer',
   url: siteUrl,
   sameAs: socials
-    .filter((social) => social.name !== 'Discord')
+    .filter((social) => social.href.startsWith('https://') && social.name !== 'Discord')
     .map((social) => social.href),
 };
 

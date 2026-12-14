@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 
 export function Hero() {
@@ -41,6 +41,18 @@ export function Hero() {
                 View Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <a
+                href="/resume.pdf"
+                download="John-Mark-Pabelico-Resume.pdf"
+                className={buttonVariants({
+                  size: 'lg',
+                  variant: 'outline',
+                  className: 'border-zinc-300 dark:border-zinc-700',
+                })}
+              >
+                Download Resume
+                <Download className="h-4 w-4" />
+              </a>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[500px] aspect-square lg:mr-0">
