@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { createEvent, logout } from '@/app/admin/actions';
+import { ActionForm } from '@/components/admin/ActionForm';
 import { EventFields } from '@/components/admin/EventFields';
 import { Button } from '@/components/ui/button';
 import { requireAdmin } from '@/lib/auth';
@@ -44,13 +45,18 @@ export default async function AdminPage() {
         </ul>
       )}
 
-      <form action={createEvent} className="space-y-4">
+      <ActionForm
+        action={createEvent}
+        success="Event created"
+        label="Create event"
+        pendingLabel="Creating…"
+        resetOnSuccess
+        size="lg"
+        className="space-y-4"
+      >
         <h2 className="text-2xl font-semibold">New event</h2>
         <EventFields />
-        <Button type="submit" size="lg">
-          Create event
-        </Button>
-      </form>
+      </ActionForm>
     </>
   );
 }

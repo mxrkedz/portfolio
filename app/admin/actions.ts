@@ -70,7 +70,7 @@ export async function createEvent(formData: FormData) {
   for (let n = 2; await readInfo(slug); n++) slug = `${base}-${n}`;
   await writeInfo(slug, info);
   updateTag(EVENTS_TAG);
-  redirect(`/admin/${slug}`);
+  return slug;
 }
 
 export async function updateEvent(slug: string, formData: FormData) {

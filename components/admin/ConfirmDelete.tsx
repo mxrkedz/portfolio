@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormStatus } from 'react-dom';
+import { ActionForm } from '@/components/admin/ActionForm';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -13,22 +13,15 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 
-function DeleteButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" variant="destructive" disabled={pending}>
-      {pending ? 'Deleting…' : 'Delete'}
-    </Button>
-  );
-}
-
 export function ConfirmDelete({
   label,
   title,
+  success,
   action,
 }: {
   label: string;
   title: string;
+  success: string;
   action: () => Promise<void>;
 }) {
   return (
@@ -45,9 +38,13 @@ export function ConfirmDelete({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <form action={action}>
-            <DeleteButton />
-          </form>
+          <ActionForm
+            action={action}
+            success={success}
+            label="Delete"
+            pendingLabel="Deleting…"
+            variant="destructive"
+          />
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

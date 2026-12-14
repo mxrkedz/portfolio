@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Toaster } from '@/components/ui/toast';
 
 export const metadata: Metadata = {
   title: 'Admin',
@@ -15,6 +16,7 @@ export default function AdminLayout({
         Back to site
       </Link>
       {children}
+      <Toaster />
     </main>
   );
 }

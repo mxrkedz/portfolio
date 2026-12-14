@@ -7,6 +7,7 @@ import {
   setCover,
   updateEvent,
 } from '@/app/admin/actions';
+import { ActionForm } from '@/components/admin/ActionForm';
 import { ConfirmDelete } from '@/components/admin/ConfirmDelete';
 import { EventFields } from '@/components/admin/EventFields';
 import { PhotoUploader } from '@/components/admin/PhotoUploader';
@@ -53,15 +54,18 @@ export default async function AdminEventPage({
                   Cover
                 </Button>
               ) : (
-                <form action={setCover.bind(null, event.slug, photo.pathname)}>
-                  <Button type="submit" variant="outline">
-                    Make cover
-                  </Button>
-                </form>
+                <ActionForm
+                  action={setCover.bind(null, event.slug, photo.pathname)}
+                  success="Cover photo changed"
+                  label="Make cover"
+                  pendingLabel="Saving…"
+                  variant="outline"
+                />
               )}
               <ConfirmDelete
                 label="Delete"
                 title="Delete this photo?"
+                success="Photo deleted"
                 action={deletePhoto.bind(null, event.slug, photo.pathname)}
               />
             </div>
@@ -69,20 +73,26 @@ export default async function AdminEventPage({
         ))}
       </ul>
 
-      <form
+      <ActionForm
         action={updateEvent.bind(null, event.slug)}
+        success="Details saved"
+        label="Save details"
+        pendingLabel="Saving…"
+        size="lg"
         className="space-y-4 border-t pt-8"
       >
         <h2 className="text-2xl font-semibold">Details</h2>
-        <EventFields event={event} />
-        <Button type="submit" size="lg">
-          Save details
-        </Button>
-      </form>
+        {/* Remounts after a save, so the fields take the new defaults. */}
+        <EventFields
+          key={[event.name, event.date, event.role, event.description].join()}
+          event={event}
+        />
+      </ActionForm>
 
       <ConfirmDelete
         label="Delete event"
         title={`Delete ${event.name} and all its photos?`}
+        success="Event deleted"
         action={deleteEvent.bind(null, event.slug)}
       />
     </>

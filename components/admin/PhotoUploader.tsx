@@ -5,6 +5,7 @@ import { upload } from '@vercel/blob/client';
 import { refreshEvents } from '@/app/admin/actions';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { toast } from '@/components/ui/toast';
 
 const MAX_EDGE = 2000;
 
@@ -64,8 +65,21 @@ export function PhotoUploader({ slug }: { slug: string }) {
     }
 
     input.value = '';
-    await refreshEvents();
-    setStatus(`Uploaded ${done} of ${files.length} photos.`);
+    const summary = `Uploaded ${done} of ${files.length} photos`;
+    try {
+      await refreshEvents();
+      toast.add({
+        title: summary,
+        type: done < files.length ? 'error' : undefined,
+      });
+    } catch {
+      toast.add({
+        title: summary,
+        description: 'The list did not refresh. Reload the page.',
+        type: 'error',
+      });
+    }
+    setStatus(`${summary}.`);
     setBusy(false);
   }
 
