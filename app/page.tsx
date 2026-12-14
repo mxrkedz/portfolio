@@ -6,14 +6,32 @@ import Navbar from '@/components/layouts/Navbar';
 import { Projects } from '@/components/Projects';
 import { Events } from '@/components/Events';
 import { getEvents } from '@/lib/events';
+import { siteUrl } from '@/lib/site';
+import { socials } from '@/lib/socials';
+
+// Tells search engines who this site is about.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'John Mark Pabelico',
+  jobTitle: 'Full Stack Web Developer',
+  url: siteUrl,
+  sameAs: socials
+    .filter((social) => social.name !== 'Discord')
+    .map((social) => social.href),
+};
 
 export default async function Page() {
   const events = (await getEvents()).filter((event) => event.photos.length);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
       <Navbar showEvents={events.length > 0} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />

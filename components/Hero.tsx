@@ -47,12 +47,13 @@ export function Hero() {
             <div className="relative h-full w-full overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/50 shadow-2xl">
               <Image
                 src="/profile.JPG"
-                alt="Profile"
+                alt="John Mark Pabelico"
                 fill
                 sizes="(max-width: 548px) 100vw, 500px"
                 className="object-cover object-center"
                 style={{ objectPosition: 'center 20%' }}
-                priority
+                loading="eager"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-60"></div>
             </div>

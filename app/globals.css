@@ -127,6 +127,10 @@
   section[id] {
     @apply scroll-mt-14;
   }
+  /* No page scrolling behind the photo viewer. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   section[id]:focus {
     outline: none;
   }

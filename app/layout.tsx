@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { SkipLink } from '@/components/SkipLink';
 import { siteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme-provider';
 
@@ -33,6 +34,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="antialiased bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors duration-300">
+        <SkipLink />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

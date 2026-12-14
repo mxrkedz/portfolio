@@ -9,6 +9,7 @@ import type { Photo } from '@/lib/events';
 export function EventGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
   const swipeStart = useRef<number | null>(null);
   const photo = photos[index];
   const step = (by: number) =>
@@ -23,6 +24,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
               type="button"
               onClick={() => {
                 setIndex(i);
+                setOpen(true);
                 dialog.current?.showModal();
               }}
               className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-lg border"
@@ -31,7 +33,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
                 src={item.url}
                 alt={`${name}, photo ${i + 1}`}
                 fill
-                sizes="(min-width: 1024px) 352px, 50vw"
+                sizes="(min-width: 1536px) 480px, (min-width: 1024px) 33vw, 50vw"
                 className="object-cover"
               />
             </button>
@@ -41,6 +43,7 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
 
       <dialog
         ref={dialog}
+        onClose={() => setOpen(false)}
         aria-label={`${name} photo viewer`}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
@@ -75,18 +78,39 @@ export function EventGallery({ photos, name }: { photos: Photo[]; name: string }
             className="h-auto max-h-[80vh] w-auto max-w-full touch-pan-y touch-pinch-zoom select-none rounded-md"
           />
         )}
-        <div className="mt-3 flex items-center justify-between gap-4">
-          <Button variant="outline" size="icon" onClick={() => step(-1)}>
-            <ChevronLeft />
-            <span className="sr-only">Previous photo</span>
-          </Button>
-          <span className="text-sm">
-            {index + 1} / {photos.length}
-          </span>
-          <Button variant="outline" size="icon" onClick={() => step(1)}>
-            <ChevronRight />
-            <span className="sr-only">Next photo</span>
-          </Button>
+        {/* Fetch the neighbours so stepping through doesn't wait. */}
+        {open &&
+          photos.length > 1 &&
+          [1, -1].map((by) => {
+            const next = photos[(index + by + photos.length) % photos.length];
+            return (
+              <Image
+                key={by}
+                src={next.url}
+                alt=""
+                width={next.width}
+                height={next.height}
+                sizes="95vw"
+                loading="eager"
+                className="hidden"
+              />
+            );
+          })}
+        {/* Equal side columns keep the counter centred, with Close apart. */}
+        <div className="mt-3 grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-4">
+          <div className="col-start-2 flex items-center justify-center gap-4">
+            <Button variant="outline" size="icon" onClick={() => step(-1)}>
+              <ChevronLeft />
+              <span className="sr-only">Previous photo</span>
+            </Button>
+            <span aria-live="polite" className="text-sm">
+              {index + 1} / {photos.length}
+            </span>
+            <Button variant="outline" size="icon" onClick={() => step(1)}>
+              <ChevronRight />
+              <span className="sr-only">Next photo</span>
+            </Button>
+          </div>
           <Button variant="ghost" size="icon" onClick={() => dialog.current?.close()}>
             <X />
             <span className="sr-only">Close</span>

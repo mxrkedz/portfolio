@@ -15,6 +15,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${event.name} - John Mark Pabelico`,
     description: event.description || `Photos from ${event.name}.`,
+    // Only when there is a cover, so the site-wide preview image stays otherwise.
+    ...(event.coverPhoto && {
+      openGraph: { images: [event.coverPhoto.url] },
+    }),
   };
 }
 
@@ -25,7 +29,7 @@ export default async function EventPage({ params }: Props) {
   return (
     <>
       <Navbar showEvents />
-      <main className="mx-auto min-h-[70vh] container space-y-10 px-6 py-16 lg:px-8">
+      <main id="main" tabIndex={-1} className="mx-auto min-h-[70vh] container space-y-10 px-6 py-16 lg:px-8">
         <div className="space-y-4">
           <Link
             href="/#events"

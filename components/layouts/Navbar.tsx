@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Menu, Moon, Sun } from 'lucide-react';
 
@@ -37,6 +38,25 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
     history.pushState(null, '', hash);
     section.scrollIntoView();
   };
+  // Which home section is in view, to mark its link.
+  const onHome = usePathname() === '/';
+  const [active, setActive] = React.useState('');
+  React.useEffect(() => {
+    if (!onHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      // A thin line a little above the middle of the screen.
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    for (const section of document.querySelectorAll('section[id]')) {
+      observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [onHome]);
   const navLinks = [
     { name: 'Home', href: '/#home' },
     { name: 'About', href: '/#about' },
@@ -72,7 +92,10 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               key={link.name}
               href={link.href}
               onClick={scrollHere}
-              className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground"
+              aria-current={
+                onHome && link.href === `/#${active}` ? 'location' : undefined
+              }
+              className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground aria-[current]:text-cyan-700 dark:aria-[current]:text-cyan-400"
             >
               {link.name}
             </Link>
