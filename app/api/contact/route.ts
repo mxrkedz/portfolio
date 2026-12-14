@@ -1,9 +1,24 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export async function POST(req: Request) {
   try {
-    const { name, email, subject, message } = await req.json();
+    const body = await req.json().catch(() => null);
+    const { name, email, subject, message } = body ?? {};
+
+    if (
+      ![name, email, subject, message].every(
+        (field) => typeof field === 'string' && field.trim()
+      )
+    ) {
+      return NextResponse.json(
+        { error: 'All fields are required' },
+        { status: 400 }
+      );
+    }
 
     const transporter = nodemailer.createTransport({
       service: 'gmail',
@@ -25,11 +40,11 @@ export async function POST(req: Request) {
         Message: ${message}
       `,
       html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
         <div style="background-color: #f4f4f5; padding: 12px; border-radius: 4px;">
-          <p>${message.replace(/\n/g, '<br>')}</p>
+          <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
         </div>
       `,
     };

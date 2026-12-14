@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Code2, Database, Layout, Terminal } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
 export function About() {
@@ -62,11 +62,9 @@ export function About() {
               </p>
             </div>
             <div className="pt-4">
-              <Link href="#contact" className="no-underline">
-                <Button size="lg" className="cursor-pointer">
-                  Let&apos;s Connect
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <Link href="#contact" className={buttonVariants({ size: 'lg' })}>
+                Let&apos;s Connect
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

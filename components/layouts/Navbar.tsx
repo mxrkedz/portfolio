@@ -6,13 +6,14 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { Menu, Moon, Sun } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 export default function Navbar() {
   const { setTheme, theme } = useTheme();
@@ -35,7 +36,7 @@ export default function Navbar() {
               src="/mxrkedz logo-black.svg"
               alt="Logo"
               width={30}
-              height={30}
+              height={38}
               className="dark:invert"
             />
             <span>MXRKEDZ</span>
@@ -68,10 +69,11 @@ export default function Navbar() {
             <span className="sr-only">Toggle theme</span>
           </Button>
 
-          <Link href="#contact" className="no-underline">
-            <Button size="lg" className="cursor-pointer font-bold">
-              Contact Me
-            </Button>
+          <Link
+            href="#contact"
+            className={cn(buttonVariants({ size: 'lg' }), 'font-bold')}
+          >
+            Contact Me
           </Link>
         </div>
 
@@ -88,32 +90,32 @@ export default function Navbar() {
           </Button>
 
           <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button variant="outline" size="icon">
-                <Menu className="h-[1.2rem] w-[1.2rem]" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" size="icon" />}
+            >
+              <Menu className="h-[1.2rem] w-[1.2rem]" />
+              <span className="sr-only">Toggle menu</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
               className="w-56 dark:bg-zinc-950 dark:border-zinc-800"
             >
               {navLinks.map((link) => (
-                <DropdownMenuItem key={link.name}>
-                  <Link href={link.href} className="w-full cursor-pointer">
-                    {link.name}
-                  </Link>
+                <DropdownMenuItem
+                  key={link.name}
+                  className="cursor-pointer"
+                  render={<Link href={link.href} />}
+                >
+                  {link.name}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuItem>
-                <Link
-                  href="#contact"
-                  className="w-full cursor-pointer font-bold"
-                >
-                  <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-transparent bg-clip-text">
-                    Contact Me
-                  </span>
-                </Link>
+              <DropdownMenuItem
+                className="cursor-pointer font-bold"
+                render={<Link href="#contact" />}
+              >
+                <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-transparent bg-clip-text">
+                  Contact Me
+                </span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

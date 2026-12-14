@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 
 export function Hero() {
   return (
@@ -37,11 +37,9 @@ export function Hero() {
               </p>
             </div>
             <div className="flex flex-col gap-3 min-[400px]:flex-row justify-center lg:justify-start">
-              <Link href="#projects" className="no-underline">
-                <Button size="lg" className="cursor-pointer">
-                  View Projects
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <Link href="#projects" className={buttonVariants({ size: 'lg' })}>
+                View Projects
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -51,6 +49,7 @@ export function Hero() {
                 src="/profile.JPG"
                 alt="Profile"
                 fill
+                sizes="(max-width: 548px) 100vw, 500px"
                 className="object-cover object-center"
                 style={{ objectPosition: 'center 20%' }}
                 priority
