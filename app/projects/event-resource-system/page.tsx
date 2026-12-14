@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { buttonVariants } from '@/components/ui/button';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // Images are in public/projects/event-resource-system/.
-// `wide` lets a long image spread past the text column on large screens.
+// `wide` lets a long image span both columns.
 const screenshots: {
   file: string;
   width: number;
@@ -99,68 +100,85 @@ const architecture = [
   ],
 ];
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl font-bold sm:text-3xl">{children}</h2>;
+const card =
+  'rounded-lg border border-zinc-200 bg-zinc-50/50 p-6 dark:border-zinc-800 dark:bg-zinc-900/30';
+
+// A full-width band with the home page's container, heading and accent bar.
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
+      <div className="container mx-auto space-y-12 px-6 lg:px-8">
+        <div className="space-y-4">
+          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
+            {title}
+          </h2>
+          <div className="h-1 w-20 rounded bg-black dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400"></div>
+        </div>
+        {children}
+      </div>
+    </section>
+  );
 }
 
 export default function EventResourceSystemPage() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-3xl space-y-16 px-6 py-16 leading-relaxed">
-        <div className="space-y-4">
-          <Link
-            href="/#projects"
-            className="inline-block font-semibold underline underline-offset-4"
-          >
-            All projects
-          </Link>
-          <h1 className="text-4xl font-bold sm:text-5xl">
-            Event Resource System
-          </h1>
-          <p className="text-lg">
-            Less admin for event companies: one place for your people,
-            suppliers, bookings, contracts and payment tracking.
-          </p>
-          <p className="inline-block rounded border border-zinc-300 px-3 py-1 text-sm text-muted-foreground dark:border-zinc-700">
-            Personal project, tested as a pilot. Not yet used by a real
-            company.
-          </p>
+      <main className="leading-relaxed">
+        <div className="relative w-full overflow-hidden border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+          <div className="container relative mx-auto space-y-6 px-6 lg:px-8">
+            <Link
+              href="/#projects"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-zinc-700 transition-colors hover:text-cyan-700 dark:text-zinc-300 dark:hover:text-cyan-400"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              All projects
+            </Link>
+            <p className="w-fit rounded-full border border-green-600 bg-green-50/50 px-3 py-1 text-xs font-medium text-green-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-green-400">
+              Personal project, tested as a pilot. Not yet used by a real
+              company.
+            </p>
+            <h1 className="w-fit text-4xl font-bold tracking-tighter text-zinc-900 sm:text-5xl xl:text-6xl dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 dark:bg-clip-text dark:text-transparent">
+              Event Resource System
+            </h1>
+            <p className="max-w-2xl text-lg text-muted-foreground md:text-xl/relaxed">
+              Less admin for event companies: one place for your people,
+              suppliers, bookings, contracts and payment tracking.
+            </p>
+          </div>
         </div>
 
-        <section className="space-y-4">
-          <Heading>The problem</Heading>
-          <p className="text-muted-foreground">
+        <Section title="The problem">
+          <p className="max-w-2xl text-lg text-muted-foreground">
             Staffing an event means a lot of repeated work: collecting
             applications, checking who is free, agreeing rates, chasing signed
             contracts and keeping track of who still needs to be paid. When that
             lives in chats and separate spreadsheets, details get missed.
           </p>
-        </section>
+        </Section>
 
-        <section className="space-y-6">
-          <Heading>What it handles</Heading>
-          <dl className="grid gap-4 sm:grid-cols-2">
+        <Section title="What it handles">
+          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tasks.map(([title, text]) => (
-              <div
-                key={title}
-                className="space-y-2 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800"
-              >
-                <dt className="font-semibold">{title}</dt>
+              <div key={title} className={`${card} space-y-2`}>
+                <dt className="text-lg font-bold">{title}</dt>
                 <dd className="text-sm text-muted-foreground">{text}</dd>
               </div>
             ))}
           </dl>
-        </section>
+        </Section>
 
-        <section className="space-y-6">
-          <Heading>You still make the decisions</Heading>
-          <ol className="space-y-3">
+        <Section title="You still make the decisions">
+          <ol className="max-w-3xl space-y-3">
             {lifecycle.map(([step, decision]) => (
-              <li
-                key={step}
-                className="grid gap-1 rounded-lg border border-zinc-200 p-4 sm:grid-cols-2 dark:border-zinc-800"
-              >
+              <li key={step} className={`${card} grid gap-1 sm:grid-cols-2`}>
                 <span>{step}</span>
                 <span className="font-semibold text-cyan-700 dark:text-cyan-400">
                   {decision}
@@ -168,67 +186,60 @@ export default function EventResourceSystemPage() {
               </li>
             ))}
           </ol>
-          <p className="text-muted-foreground">
+          <p className="max-w-2xl text-muted-foreground">
             The system moves no money, uses no paid AI and never deletes records
             on its own.
           </p>
-        </section>
+        </Section>
 
         {screenshots.length > 0 && (
-          <section className="space-y-8">
-            <Heading>A look inside</Heading>
+          <Section title="A look inside">
             <p className="text-sm text-muted-foreground">
               Select an image to open it full size.
             </p>
-            {screenshots.map((shot) => (
-              <figure
-                key={shot.file}
-                className={
-                  shot.wide
-                    ? 'space-y-2 lg:relative lg:left-1/2 lg:w-[min(64rem,92vw)] lg:-translate-x-1/2'
-                    : 'space-y-2'
-                }
-              >
-                <a
-                  href={`/projects/event-resource-system/${shot.file}`}
-                  target="_blank"
-                  className="block"
+            <div className="grid items-start gap-8 md:grid-cols-2">
+              {screenshots.map((shot) => (
+                <figure
+                  key={shot.file}
+                  className={`${card} space-y-4 ${shot.wide ? 'md:col-span-2' : ''}`}
                 >
-                  <Image
-                    src={`/projects/event-resource-system/${shot.file}`}
-                    alt={shot.caption}
-                    width={shot.width}
-                    height={shot.height}
-                    sizes={
-                      shot.wide
-                        ? '(min-width: 1024px) 1024px, 100vw'
-                        : '(min-width: 768px) 720px, 100vw'
-                    }
-                    className="h-auto w-full rounded-lg border border-zinc-200 dark:border-zinc-800"
-                  />
-                </a>
-                <figcaption className="text-sm text-muted-foreground">
-                  {shot.caption} Sample data only.
-                </figcaption>
-              </figure>
-            ))}
-          </section>
+                  <a
+                    href={`/projects/event-resource-system/${shot.file}`}
+                    target="_blank"
+                    className="block"
+                  >
+                    <Image
+                      src={`/projects/event-resource-system/${shot.file}`}
+                      alt={shot.caption}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes={
+                        shot.wide
+                          ? '(min-width: 1536px) 1420px, 100vw'
+                          : '(min-width: 768px) 50vw, 100vw'
+                      }
+                      className="h-auto w-full rounded-md border border-zinc-200 dark:border-zinc-800"
+                    />
+                  </a>
+                  <figcaption className="text-sm text-muted-foreground">
+                    {shot.caption} Sample data only.
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Section>
         )}
 
-        <section className="space-y-6">
-          <Heading>How it works</Heading>
-          <ol className="space-y-3">
+        <Section title="How it works">
+          <ol className="grid gap-6 md:grid-cols-3">
             {architecture.map(([title, text]) => (
-              <li
-                key={title}
-                className="rounded-lg border border-zinc-200 p-4 text-center dark:border-zinc-800"
-              >
-                <p className="font-semibold">{title}</p>
+              <li key={title} className={`${card} space-y-2`}>
+                <p className="text-lg font-bold">{title}</p>
                 <p className="text-sm text-muted-foreground">{text}</p>
               </li>
             ))}
           </ol>
-          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+          <ul className="max-w-2xl list-disc space-y-2 pl-5 text-muted-foreground">
             <li>Every record gets a permanent ID, so names never get mixed up.</li>
             <li>
               It is built so that running a step again does not create duplicate
@@ -239,11 +250,10 @@ export default function EventResourceSystemPage() {
               details.
             </li>
           </ul>
-        </section>
+        </Section>
 
-        <section className="space-y-4">
-          <Heading>What your company would need</Heading>
-          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+        <Section title="What your company would need">
+          <ul className="max-w-2xl list-disc space-y-2 pl-5 text-muted-foreground">
             <li>Google Workspace, and a small server or service to run n8n.</li>
             <li>
               Your own set-up: your services, contract templates (checked by
@@ -255,17 +265,16 @@ export default function EventResourceSystemPage() {
               and a much bigger company would need a proper database.
             </li>
           </ul>
-        </section>
+        </Section>
 
-        <section className="space-y-4 border-t border-zinc-200 pt-12 dark:border-zinc-800">
-          <Heading>Could this help your events?</Heading>
-          <p className="text-muted-foreground">
+        <Section title="Could this help your events?">
+          <p className="max-w-2xl text-lg text-muted-foreground">
             Tell me how you handle bookings today and we can see what would fit.
           </p>
           <Link href="/#contact" className={buttonVariants({ size: 'lg' })}>
             Contact me
           </Link>
-        </section>
+        </Section>
       </main>
       <Footer />
     </>
