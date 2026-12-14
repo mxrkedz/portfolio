@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Menu, Moon, Sun } from 'lucide-react';
 
@@ -24,11 +25,13 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
     if (section) section.tabIndex = -1;
     chosen.current = section;
   };
+  // Plain anchors: Next's Link doesn't scroll when the address has a query.
+  const root = usePathname() === '/' ? '' : '/';
   const navLinks = [
-    { name: 'Home', href: '/#home' },
-    { name: 'About', href: '/#about' },
-    { name: 'Projects', href: '/#projects' },
-    ...(showEvents ? [{ name: 'Events', href: '/#events' }] : []),
+    { name: 'Home', href: `${root}#home` },
+    { name: 'About', href: `${root}#about` },
+    { name: 'Projects', href: `${root}#projects` },
+    ...(showEvents ? [{ name: 'Events', href: `${root}#events` }] : []),
   ];
 
   return (
@@ -54,13 +57,13 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.name}
               href={link.href}
               className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground"
             >
               {link.name}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -77,12 +80,12 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             <span className="sr-only">Toggle theme</span>
           </Button>
 
-          <Link
-            href="/#contact"
+          <a
+            href={`${root}#contact`}
             className={cn(buttonVariants({ size: 'lg' }), 'font-bold')}
           >
             Contact Me
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Actions (Theme + Burger Menu) */}
@@ -109,7 +112,10 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               finalFocus={() => {
                 const section = chosen.current;
                 chosen.current = null;
-                return section ?? true;
+                if (!section) return true;
+                // Focused here: Base UI would pick the first link inside instead.
+                section.focus({ preventScroll: true });
+                return false;
               }}
               className="w-56 dark:bg-zinc-950 dark:border-zinc-800"
             >
@@ -117,7 +123,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 <DropdownMenuItem
                   key={link.name}
                   className="cursor-pointer"
-                  render={<Link href={link.href} />}
+                  render={<a href={link.href} />}
                   onClick={() => choose(link.href)}
                 >
                   {link.name}
@@ -128,8 +134,8 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                   buttonVariants(),
                   'w-full cursor-pointer justify-center font-bold focus:bg-primary/80 focus:text-primary-foreground'
                 )}
-                render={<Link href="/#contact" />}
-                onClick={() => choose('/#contact')}
+                render={<a href={`${root}#contact`} />}
+                onClick={() => choose(`${root}#contact`)}
               >
                 Contact Me
               </DropdownMenuItem>
