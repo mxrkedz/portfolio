@@ -4,7 +4,9 @@ import type { NextConfig } from "next";
 const storeId = process.env.BLOB_READ_WRITE_TOKEN?.split("_")[3];
 
 const nextConfig: NextConfig = {
-  agentRules: false, // stops `next dev` writing AGENTS.md into the project
+  // Both stop Next.js writing AGENTS.md into the project.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     remotePatterns: [
       {
