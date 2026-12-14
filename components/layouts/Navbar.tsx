@@ -3,7 +3,6 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Menu, Moon, Sun } from 'lucide-react';
 
@@ -25,13 +24,24 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
     if (section) section.tabIndex = -1;
     chosen.current = section;
   };
-  // Plain anchors: Next's Link doesn't scroll when the address has a query.
-  const root = usePathname() === '/' ? '' : '/';
+  // On the home page, scroll ourselves: Next's Link doesn't when the address has
+  // a query, and a plain anchor breaks Back. Elsewhere Link navigates as usual.
+  const scrollHere = (event: React.MouseEvent) => {
+    const { hash } = event.currentTarget as HTMLAnchorElement;
+    const section =
+      location.pathname === '/' && document.getElementById(hash.slice(1));
+    const newTab =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    if (!section || newTab) return;
+    event.preventDefault();
+    history.pushState(null, '', hash);
+    section.scrollIntoView();
+  };
   const navLinks = [
-    { name: 'Home', href: `${root}#home` },
-    { name: 'About', href: `${root}#about` },
-    { name: 'Projects', href: `${root}#projects` },
-    ...(showEvents ? [{ name: 'Events', href: `${root}#events` }] : []),
+    { name: 'Home', href: '/#home' },
+    { name: 'About', href: '/#about' },
+    { name: 'Projects', href: '/#projects' },
+    ...(showEvents ? [{ name: 'Events', href: '/#events' }] : []),
   ];
 
   return (
@@ -57,13 +67,14 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
+              onClick={scrollHere}
               className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -80,12 +91,13 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             <span className="sr-only">Toggle theme</span>
           </Button>
 
-          <a
-            href={`${root}#contact`}
+          <Link
+            href="/#contact"
+            onClick={scrollHere}
             className={cn(buttonVariants({ size: 'lg' }), 'font-bold')}
           >
             Contact Me
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Actions (Theme + Burger Menu) */}
@@ -123,8 +135,11 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 <DropdownMenuItem
                   key={link.name}
                   className="cursor-pointer"
-                  render={<a href={link.href} />}
-                  onClick={() => choose(link.href)}
+                  render={<Link href={link.href} />}
+                  onClick={(event) => {
+                    choose(link.href);
+                    scrollHere(event);
+                  }}
                 >
                   {link.name}
                 </DropdownMenuItem>
@@ -134,8 +149,11 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                   buttonVariants(),
                   'w-full cursor-pointer justify-center font-bold focus:bg-primary/80 focus:text-primary-foreground'
                 )}
-                render={<a href={`${root}#contact`} />}
-                onClick={() => choose(`${root}#contact`)}
+                render={<Link href="/#contact" />}
+                onClick={(event) => {
+                  choose('/#contact');
+                  scrollHere(event);
+                }}
               >
                 Contact Me
               </DropdownMenuItem>
