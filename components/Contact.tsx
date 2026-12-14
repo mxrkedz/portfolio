@@ -169,6 +169,25 @@ export function Contact() {
 
                 <div className="space-y-2">
                   <label
+                    htmlFor="type"
+                    className="text-sm font-medium text-zinc-600 dark:text-zinc-400"
+                  >
+                    What is this about?
+                  </label>
+                  <select
+                    id="type"
+                    name="type"
+                    className="h-11 w-full rounded-md border border-zinc-500 bg-white px-2 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring md:text-sm dark:bg-zinc-950"
+                  >
+                    <option>Job</option>
+                    <option>Freelance project</option>
+                    <option>Event crew</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label
                     htmlFor="subject"
                     className="text-sm font-medium text-zinc-600 dark:text-zinc-400"
                   >
