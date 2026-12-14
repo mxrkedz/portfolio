@@ -13,14 +13,47 @@ export const metadata: Metadata = {
   description,
 };
 
-// Add an entry when its image is in public/projects/event-resource-system/.
-// The section stays hidden while the list is empty.
+// Images are in public/projects/event-resource-system/.
+// `wide` lets a long image spread past the text column on large screens.
 const screenshots: {
   file: string;
   width: number;
   height: number;
   caption: string;
-}[] = [];
+  wide?: boolean;
+}[] = [
+  {
+    file: 'form.png',
+    width: 813,
+    height: 932,
+    caption: 'People apply through an online form.',
+  },
+  {
+    file: 'resources.png',
+    width: 747,
+    height: 316,
+    caption: 'One list of everyone you book, with their approval level.',
+  },
+  {
+    file: 'reports.png',
+    width: 912,
+    height: 722,
+    caption: 'Live counts of applications, people and projects.',
+  },
+  {
+    file: 'contract.png',
+    width: 780,
+    height: 762,
+    caption: 'A contract drafted from a template.',
+  },
+  {
+    file: 'workflow.png',
+    width: 1515,
+    height: 235,
+    caption: 'Part of one automation: an application is checked for duplicates.',
+    wide: true,
+  },
+];
 
 const tasks = [
   [
@@ -144,16 +177,36 @@ export default function EventResourceSystemPage() {
         {screenshots.length > 0 && (
           <section className="space-y-8">
             <Heading>A look inside</Heading>
+            <p className="text-sm text-muted-foreground">
+              Select an image to open it full size.
+            </p>
             {screenshots.map((shot) => (
-              <figure key={shot.file} className="space-y-2">
-                <Image
-                  src={`/projects/event-resource-system/${shot.file}`}
-                  alt={shot.caption}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(min-width: 768px) 720px, 100vw"
-                  className="h-auto w-full rounded-lg border border-zinc-200 dark:border-zinc-800"
-                />
+              <figure
+                key={shot.file}
+                className={
+                  shot.wide
+                    ? 'space-y-2 lg:relative lg:left-1/2 lg:w-[min(64rem,92vw)] lg:-translate-x-1/2'
+                    : 'space-y-2'
+                }
+              >
+                <a
+                  href={`/projects/event-resource-system/${shot.file}`}
+                  target="_blank"
+                  className="block"
+                >
+                  <Image
+                    src={`/projects/event-resource-system/${shot.file}`}
+                    alt={shot.caption}
+                    width={shot.width}
+                    height={shot.height}
+                    sizes={
+                      shot.wide
+                        ? '(min-width: 1024px) 1024px, 100vw'
+                        : '(min-width: 768px) 720px, 100vw'
+                    }
+                    className="h-auto w-full rounded-lg border border-zinc-200 dark:border-zinc-800"
+                  />
+                </a>
                 <figcaption className="text-sm text-muted-foreground">
                   {shot.caption} Sample data only.
                 </figcaption>
