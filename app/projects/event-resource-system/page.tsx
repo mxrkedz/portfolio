@@ -1,10 +1,10 @@
 import { SectionHeading } from '@/components/SectionHeading';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
+import { ScreenshotCarousel } from '@/components/ScreenshotCarousel';
 import { buttonVariants } from '@/components/ui/button';
 
 const description =
@@ -16,44 +16,26 @@ export const metadata: Metadata = {
 };
 
 // Images are in public/projects/event-resource-system/.
-// `wide` lets a long image span both columns.
-const screenshots: {
-  file: string;
-  width: number;
-  height: number;
-  caption: string;
-  wide?: boolean;
-}[] = [
+const screenshots = [
   {
-    file: 'form.png',
-    width: 813,
-    height: 932,
+    src: '/projects/event-resource-system/form.png',
     caption: 'People apply through an online form.',
   },
   {
-    file: 'resources.png',
-    width: 747,
-    height: 316,
+    src: '/projects/event-resource-system/resources.png',
     caption: 'One list of everyone you book, with their approval level.',
   },
   {
-    file: 'reports.png',
-    width: 912,
-    height: 722,
+    src: '/projects/event-resource-system/reports.png',
     caption: 'Live counts of applications, people and projects.',
   },
   {
-    file: 'contract.png',
-    width: 780,
-    height: 762,
+    src: '/projects/event-resource-system/contract.png',
     caption: 'A contract drafted from a template.',
   },
   {
-    file: 'workflow.png',
-    width: 1515,
-    height: 235,
+    src: '/projects/event-resource-system/workflow.png',
     caption: 'Part of one automation: an application is checked for duplicates.',
-    wide: true,
   },
 ];
 
@@ -102,7 +84,7 @@ const architecture = [
 ];
 
 const card =
-  'rounded-lg border border-zinc-200 bg-zinc-50/50 p-6 dark:border-zinc-800 dark:bg-zinc-900/30';
+  'rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60';
 
 // A full-width band with the home page's container, heading and accent bar.
 function Section({
@@ -113,7 +95,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
+    <section className="w-full border-b border-zinc-200 py-16 even:bg-zinc-100 md:py-24 dark:border-zinc-800 dark:even:bg-[#1a1a1a]">
       <div className="container mx-auto space-y-12 px-6 lg:px-8">
         <div className="space-y-4">
           <SectionHeading>{title}</SectionHeading>
@@ -190,43 +172,12 @@ export default function EventResourceSystemPage() {
           </p>
         </Section>
 
-        {screenshots.length > 0 && (
-          <Section title="A look inside">
-            <p className="text-sm text-muted-foreground">
-              Select an image to open it full size.
-            </p>
-            <div className="grid items-start gap-8 md:grid-cols-2">
-              {screenshots.map((shot) => (
-                <figure
-                  key={shot.file}
-                  className={`${card} space-y-4 ${shot.wide ? 'md:col-span-2' : ''}`}
-                >
-                  <a
-                    href={`/projects/event-resource-system/${shot.file}`}
-                    target="_blank"
-                    className="block"
-                  >
-                    <Image
-                      src={`/projects/event-resource-system/${shot.file}`}
-                      alt={shot.caption}
-                      width={shot.width}
-                      height={shot.height}
-                      sizes={
-                        shot.wide
-                          ? '(min-width: 1536px) 1420px, 100vw'
-                          : '(min-width: 768px) 50vw, 100vw'
-                      }
-                      className="h-auto w-full rounded-md border border-zinc-200 dark:border-zinc-800"
-                    />
-                  </a>
-                  <figcaption className="text-sm text-muted-foreground">
-                    {shot.caption} Sample data only.
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </Section>
-        )}
+        <Section title="A look inside">
+          <p className="text-sm text-muted-foreground">
+            Swipe or use the arrows. Select an image to open it full size.
+          </p>
+          <ScreenshotCarousel shots={screenshots} />
+        </Section>
 
         <Section title="How it works">
           <ol className="grid gap-6 md:grid-cols-3">
