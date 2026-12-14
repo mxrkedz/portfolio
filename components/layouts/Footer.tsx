@@ -54,7 +54,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="mt-12 border-t border-zinc-900 pt-8">
-          <p className="text-center text-xs leading-5 text-zinc-600">
+          <p className="text-center text-xs leading-5 text-zinc-400">
             &copy; Copyright {new Date().getFullYear()}. Made by{' '}
             <span className="font-bold underline">John Mark Pabelico</span>.
           </p>

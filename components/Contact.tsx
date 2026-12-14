@@ -63,7 +63,7 @@ export function Contact() {
 
             {/* Social Links */}
             <div className="space-y-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-500">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Connect on Socials
               </h3>
               <div className="flex gap-4">

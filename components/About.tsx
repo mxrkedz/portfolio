@@ -54,9 +54,9 @@ export function About() {
               <p className="text-muted-foreground text-lg leading-relaxed">
                 My journey involves deep diving into full-stack development,
                 from crafting pixel-perfect interfaces with{' '}
-                <span className="text-cyan-400">Tailwind & React</span> to
+                <span className="text-cyan-700 dark:text-cyan-400">Tailwind & React</span> to
                 architecting robust backends using{' '}
-                <span className="text-emerald-400">Node.js & SQL</span>. I also
+                <span className="text-emerald-700 dark:text-emerald-400">Node.js & SQL</span>. I also
                 have a creative background in graphic design and video editing,
                 allowing me to bridge the gap between design and engineering.
               </p>

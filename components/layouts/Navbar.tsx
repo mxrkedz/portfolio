@@ -50,7 +50,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             <Link
               key={link.name}
               href={link.href}
-              className="transition-colors hover:text-cyan-400 text-muted-foreground"
+              className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground"
             >
               {link.name}
             </Link>
@@ -114,7 +114,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 className="cursor-pointer font-bold"
                 render={<Link href="/#contact" />}
               >
-                <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 text-transparent bg-clip-text">
+                <span className="bg-gradient-to-r from-cyan-700 to-emerald-700 dark:from-cyan-400 dark:to-emerald-400 text-transparent bg-clip-text">
                   Contact Me
                 </span>
               </DropdownMenuItem>

@@ -92,12 +92,12 @@ export function Projects() {
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center gap-4">
+                <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 flex items-center justify-center gap-4 [@media(hover:none)]:items-end [@media(hover:none)]:justify-end [@media(hover:none)]:bg-transparent [@media(hover:none)]:p-3 [@media(hover:none)]:opacity-100">
                   {project.links.demo && (
                     <Link
                       href={project.links.demo}
                       target="_blank"
-                      className="rounded-full bg-white p-3 text-zinc-950 transition-transform hover:scale-110 hover:bg-cyan-400"
+                      className="rounded-full bg-white p-3 text-zinc-950 border border-zinc-300 shadow-lg transition-transform hover:scale-110 hover:bg-cyan-400"
                       title="View Live Demo"
                     >
                       <ArrowUpRight className="h-5 w-5" />
@@ -128,7 +128,7 @@ export function Projects() {
                       <Badge
                         key={tag}
                         variant="secondary"
-                        className="bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-500 px-2 py-0.5 text-xs font-normal"
+                        className="bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-400 px-2 py-0.5 text-xs font-normal"
                       >
                         {tag}
                       </Badge>
