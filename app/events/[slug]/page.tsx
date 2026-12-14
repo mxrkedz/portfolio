@@ -29,7 +29,7 @@ export default async function EventPage({ params }: Props) {
         <div className="space-y-4">
           <Link
             href="/#events"
-            className="font-semibold underline underline-offset-4"
+            className="inline-block font-semibold underline underline-offset-4"
           >
             All events
           </Link>
