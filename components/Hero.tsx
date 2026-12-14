@@ -16,14 +16,14 @@ export function Hero() {
             <div className="space-y-4">
               <div className="mx-auto lg:mx-0 flex w-fit items-center gap-2 rounded-full border border-green-600 bg-green-50/50 dark:border-zinc-800 dark:bg-zinc-900/50 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400 pointer-events-none">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                 </span>
                 Available for new projects!
               </div>
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">
+              <p className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-300 sm:text-3xl">
                 Hi, I&apos;m
-              </h2>
+              </p>
               <h1 className="text-4xl font-bold tracking-tighter text-zinc-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-cyan-400 dark:to-emerald-400 sm:text-5xl xl:text-6xl/none">
                 John Mark Pabelico
               </h1>

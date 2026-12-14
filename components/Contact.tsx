@@ -3,23 +3,20 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Send } from 'lucide-react';
-import {
-  IconBrandDiscord,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandX,
-} from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { socials } from '@/lib/socials';
 
 export function Contact() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsLoading(true);
+    setHasError(false);
 
     const formData = new FormData(event.currentTarget);
     const data = Object.fromEntries(formData);
@@ -36,7 +33,7 @@ export function Contact() {
       setIsSuccess(true);
     } catch (error) {
       console.error(error);
-      alert('Something went wrong. Please try again.');
+      setHasError(true);
     } finally {
       setIsLoading(false);
     }
@@ -67,30 +64,16 @@ export function Contact() {
                 Connect on Socials
               </h3>
               <div className="flex gap-4">
-                <Link
-                  href="https://github.com/mxrkedz"
-                  className="group flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900 transition-all hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-400 text-zinc-600 dark:text-zinc-400"
-                >
-                  <IconBrandGithub className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="https://www.linkedin.com/in/john-mark-pabelico/"
-                  className="group flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900 transition-all hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-400 text-zinc-600 dark:text-zinc-400"
-                >
-                  <IconBrandLinkedin className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="https://x.com/mxrkedz"
-                  className="group flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900 transition-all hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-400 text-zinc-600 dark:text-zinc-400"
-                >
-                  <IconBrandX className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="discord://discordapp.com/users/274468525056458753"
-                  className="group flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900 transition-all hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-400 text-zinc-600 dark:text-zinc-400"
-                >
-                  <IconBrandDiscord className="h-4 w-4" />
-                </Link>
+                {socials.map(({ name, href, Icon }) => (
+                  <Link
+                    key={name}
+                    href={href}
+                    aria-label={name}
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900 transition-all hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-700 dark:hover:text-cyan-400 text-zinc-600 dark:text-zinc-400"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
@@ -181,6 +164,13 @@ export function Contact() {
                     required
                   />
                 </div>
+
+                {hasError && (
+                  <p role="alert" className="text-sm text-destructive">
+                    Your message wasn&apos;t sent. Try again, or reach me
+                    through one of the social links.
+                  </p>
+                )}
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? 'Sending...' : 'Send Message'}

@@ -13,11 +13,13 @@ export default async function Page() {
   return (
     <>
       <Navbar showEvents={events.length > 0} />
-      <Hero />
-      <About />
-      <Projects />
-      <Events events={events} />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Events events={events} />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

@@ -1,11 +1,6 @@
 import Link from 'next/link';
-import {
-  IconBrandX,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandDiscord,
-} from '@tabler/icons-react';
 import Image from 'next/image';
+import { socials } from '@/lib/socials';
 
 export function Footer() {
   return (
@@ -24,33 +19,17 @@ export function Footer() {
               MXRKEDZ
             </span>
           </div>
-          <nav className="flex gap-x-8">
-            <div className="ml-4 flex gap-4 pl-4">
+          <nav aria-label="Social links" className="flex gap-1">
+            {socials.map(({ name, href, Icon }) => (
               <Link
-                href="https://github.com/mxrkedz"
-                className="text-zinc-500 hover:text-white"
+                key={name}
+                href={href}
+                aria-label={name}
+                className="flex h-11 w-11 items-center justify-center text-zinc-400 hover:text-white"
               >
-                <IconBrandGithub className="h-4 w-4" />
+                <Icon className="h-5 w-5" />
               </Link>
-              <Link
-                href="https://www.linkedin.com/in/john-mark-pabelico/"
-                className="text-zinc-500 hover:text-white"
-              >
-                <IconBrandLinkedin className="h-4 w-4" />
-              </Link>
-              <Link
-                href="https://x.com/mxrkedz"
-                className="text-zinc-500 hover:text-white"
-              >
-                <IconBrandX className="h-4 w-4" />
-              </Link>
-              <Link
-                href="discord://discordapp.com/users/274468525056458753"
-                className="text-zinc-500 hover:text-white"
-              >
-                <IconBrandDiscord className="h-4 w-4" />
-              </Link>
-            </div>
+            ))}
           </nav>
         </div>
         <div className="mt-12 border-t border-zinc-900 pt-8">

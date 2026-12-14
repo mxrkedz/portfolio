@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} scroll-smooth`}
+      className={`${jetbrainsMono.variable} motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <body className="antialiased bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors duration-300">

@@ -124,4 +124,7 @@
   body {
     @apply bg-background text-foreground;
   }
+  section[id] {
+    @apply scroll-mt-14;
+  }
 }
