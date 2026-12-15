@@ -4,12 +4,10 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { IconBrandGithub } from '@tabler/icons-react';
 import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type ProjectLinks = { demo?: string; github?: string; caseStudy?: string };
-
-const linkClass =
-  'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors';
 
 export function Projects() {
   const projects = [
@@ -87,7 +85,7 @@ export function Projects() {
                 <div
                 className={cn(
                   // The cover art's own background, so no edge shows around it.
-                  'relative aspect-video w-full overflow-hidden bg-[#09090b]',
+                  'group/image relative aspect-video w-full overflow-hidden bg-[#09090b]',
                   single && 'lg:w-1/2 lg:shrink-0'
                 )}
               >
@@ -96,14 +94,14 @@ export function Projects() {
                     alt={project.title}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain transition-transform duration-500 group-hover/image:scale-105"
                   />
                   {/* Mouse shortcut to the links below, so hidden from touch,
                       keyboard and screen readers. */}
                   {actions.length > 0 && (
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center gap-4 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [@media(hover:none)]:hidden"
+                      className="absolute inset-0 flex items-center justify-center gap-4 bg-black/60 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100 [@media(hover:none)]:hidden"
                     >
                       {actions.map(({ href, text, Icon, external }) => (
                         <Link
@@ -122,8 +120,18 @@ export function Projects() {
                 </div>
                 <div className="flex flex-1 flex-col justify-center p-6">
                   <div className={cn('space-y-4', !single && 'flex-1')}>
-                    <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                      {project.title}
+                    <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+                      {actions[0] ? (
+                        <Link
+                          href={actions[0].href}
+                          target={actions[0].external ? '_blank' : undefined}
+                          className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                          {project.title}
+                        </Link>
+                      ) : (
+                        project.title
+                      )}
                     </h3>
                     <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                       {project.description}
@@ -141,14 +149,18 @@ export function Projects() {
                     </div>
                   </div>
                   {actions.length > 0 && (
-                    <div className="mt-8 flex flex-wrap gap-x-6 border-t border-zinc-200 dark:border-zinc-800 pt-4">
+                    <div className="mt-8 flex flex-wrap gap-3 border-t border-zinc-200 dark:border-zinc-800 pt-4">
                       {actions.map(({ href, text, label, Icon, external }) => (
                         <Link
                           key={href}
                           href={href}
                           target={external ? '_blank' : undefined}
                           aria-label={`${label} ${project.title}`}
-                          className={linkClass}
+                          className={buttonVariants({
+                            variant: 'outline',
+                            size: 'lg',
+                            className: 'border-zinc-300 dark:border-zinc-700',
+                          })}
                         >
                           {text}
                           <Icon className="h-4 w-4" />
