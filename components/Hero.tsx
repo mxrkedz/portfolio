@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 
+// Turn on once public/resume.pdf is the real resume, not the sample.
+const SHOW_RESUME: boolean = false;
+
 export function Hero() {
   return (
     <section
@@ -41,18 +44,20 @@ export function Hero() {
                 View Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="/resume.pdf"
-                download="John-Mark-Pabelico-Resume.pdf"
-                className={buttonVariants({
-                  size: 'lg',
-                  variant: 'outline',
-                  className: 'border-zinc-300 dark:border-zinc-700',
-                })}
-              >
-                Download Resume
-                <Download className="h-4 w-4" />
-              </a>
+              {SHOW_RESUME && (
+                <a
+                  href="/resume.pdf"
+                  download="John-Mark-Pabelico-Resume.pdf"
+                  className={buttonVariants({
+                    size: 'lg',
+                    variant: 'outline',
+                    className: 'border-zinc-300 dark:border-zinc-700',
+                  })}
+                >
+                  Download Resume
+                  <Download className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[500px] aspect-square lg:mr-0">
