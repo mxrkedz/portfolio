@@ -3,11 +3,9 @@ import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandX,
-  IconMail,
 } from '@tabler/icons-react';
 
 export const socials = [
-  { name: 'Email', href: 'mailto:pabelicojohnmark@gmail.com', Icon: IconMail },
   { name: 'GitHub', href: 'https://github.com/mxrkedz', Icon: IconBrandGithub },
   {
     name: 'LinkedIn',
