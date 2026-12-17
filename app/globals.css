@@ -4,12 +4,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Uni Sans (Fontfabric) for the navbar logo. It isn't on Google Fonts: put
+   the file in public/fonts; the display font stands in if it fails to load. */
+@font-face {
+  font-family: 'Uni Sans';
+  src: url('/fonts/UniSans-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-display: swap;
+}
+
 @theme inline {
   --color-signal: #ffc933;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+  --font-logo: 'Uni Sans', var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

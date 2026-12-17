@@ -114,7 +114,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
           <div className="flex items-center">
             <Link
               href="/"
-              className="flex items-center gap-2 font-display text-lg font-bold tracking-tight"
+              className="flex items-center gap-2 font-logo text-xl font-thin uppercase tracking-wide"
             >
               <Image
                 src="/logo.png"
