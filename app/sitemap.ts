@@ -7,6 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: siteUrl },
     { url: `${siteUrl}/projects/event-resource-system` },
+    { url: `${siteUrl}/projects/dragon-ai-redesign` },
     ...(events.length ? [{ url: `${siteUrl}/events` }] : []),
     ...events.map((event) => ({ url: `${siteUrl}/events/${event.slug}` })),
   ];
