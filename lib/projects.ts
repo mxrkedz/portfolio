@@ -19,6 +19,17 @@ export const projects: Project[] = [
       caseStudy: '/projects/event-resource-system',
     },
   },
+  {
+    title: 'Dragon AI Redesign',
+    description:
+      'An unsolicited redesign concept for a Philippine ad agency’s website: 12 pages, built by hand. Not affiliated with or endorsed by Dragon AI.',
+    image: '/projects/dragon-ai-redesign/after-desktop.webp',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    links: {
+      caseStudy: '/projects/dragon-ai-redesign',
+      demo: 'https://dragonai-redesign.vercel.app',
+    },
+  },
 ];
 
 // The case study after this one, wrapping round to the first.
