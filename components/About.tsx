@@ -1,14 +1,10 @@
 import { SectionHeading } from '@/components/SectionHeading';
-import Link from 'next/link';
-import { ArrowRight, Code2, Database, Layout, Terminal } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { TechTags } from '@/components/TechTags';
 
 export function About() {
   const skills = [
     {
       category: 'Frontend',
-      icon: <Layout className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />,
       items: [
         'React.js',
         'Next.js',
@@ -20,98 +16,55 @@ export function About() {
     },
     {
       category: 'Backend',
-      icon: <Database className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
       items: ['Node.js', 'Express.js', 'MongoDB', 'PHP', 'SQL'],
     },
     {
       category: 'Core & Tools',
-      icon: <Terminal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
       items: ['Java', 'C++', 'Git', 'Postman'],
     },
   ];
   return (
     <section
       id="about"
-      className="relative w-full bg-white dark:bg-zinc-950 py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800"
+      className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
-          <div className="flex flex-col justify-center space-y-8">
-            <div className="space-y-4">
-              <SectionHeading>About Me</SectionHeading>
-
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                I am a{' '}
-                <strong className="text-zinc-950 dark:text-zinc-100">
-                  Bachelor of Science in Information Technology
-                </strong>{' '}
-                graduate with a passion for building scalable, user-centric web
-                applications.
-              </p>
-
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                My journey involves deep diving into full-stack development,
-                from crafting pixel-perfect interfaces with{' '}
-                <span className="text-cyan-700 dark:text-cyan-400">Tailwind & React</span> to
-                architecting robust backends using{' '}
-                <span className="text-emerald-700 dark:text-emerald-400">Node.js & SQL</span>. I also
-                have a creative background in graphic design and video editing,
-                allowing me to bridge the gap between design and engineering.
-              </p>
-
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                Alongside development, I work as a freelancer on production
-                events.
-              </p>
-            </div>
-            <div className="pt-4">
-              <Link href="#contact" className={buttonVariants({ size: 'lg' })}>
-                Let&apos;s Connect
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          <div className="space-y-8">
-            <div className="space-y-2">
-              <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                <Code2 className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />
-                Current Tech Stack
-              </h3>
-              <p className="text-muted-foreground">
-                The technologies and tools I use to bring ideas to life.
-              </p>
-            </div>
-
-            <div className="grid gap-6">
-              {skills.map((group, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg border bg-white border-zinc-200 dark:bg-zinc-900/30 dark:border-zinc-800 p-6 transition-all hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/50"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <div className="rounded-lg bg-zinc-50 p-2 border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
-                      {group.icon}
-                    </div>
-                    <h4 className="text-lg font-medium text-zinc-900 dark:text-zinc-200">
-                      {group.category}
-                    </h4>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <Badge
-                        key={item}
-                        variant="secondary"
-                        className="bg-zinc-100 border border-zinc-200 text-zinc-700 hover:text-zinc-900 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-white transition-colors px-3 py-1 text-sm font-normal cursor-default"
-                      >
-                        {item}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      <SectionHeading>About Me</SectionHeading>
+      <div className="mt-10 grid gap-14 md:grid-cols-[1.3fr_1fr]">
+        {/* A larger opening line, then body text in the site's usual muted style. */}
+        <div className="max-w-[58ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
+            I am a{' '}
+            <strong>Bachelor of Science in Information Technology</strong>{' '}
+            graduate with a passion for building scalable, user-centric web
+            applications.
+          </p>
+          <p>
+            My journey involves deep diving into full-stack development, from
+            crafting pixel-perfect interfaces with Tailwind &amp; React to
+            architecting robust backends using Node.js &amp; SQL. I also have a
+            creative background in graphic design and video editing, allowing me
+            to bridge the gap between design and engineering.
+          </p>
+          <p>
+            Alongside development, I work as a freelancer on production events.
+          </p>
+        </div>
+        <div className="md:border-l md:pl-10">
+          <h3 className="mb-8 font-display text-2xl font-extrabold tracking-tight md:hidden">
+            Technical Skills
+          </h3>
+          <dl className="grid content-start gap-8">
+            {skills.map((group) => (
+              <div key={group.category}>
+                <dt className="font-display text-lg font-bold">
+                  {group.category}
+                </dt>
+                <dd className="mt-1">
+                  <TechTags tags={group.items} />
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

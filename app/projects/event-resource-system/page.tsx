@@ -1,11 +1,19 @@
 import { SectionHeading } from '@/components/SectionHeading';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
+import { NextLink } from '@/components/NextLink';
+import { PageHeader } from '@/components/PageHeader';
 import { ScreenshotCarousel } from '@/components/ScreenshotCarousel';
+import { TechTags } from '@/components/TechTags';
 import { buttonVariants } from '@/components/ui/button';
+import { nextProject, projects } from '@/lib/projects';
+import { cn } from '@/lib/utils';
+
+const href = '/projects/event-resource-system';
+const project = projects.find((p) => p.links.caseStudy === href);
+const next = nextProject(href);
 
 const description =
   'A case study: applications, bookings, contracts and payment tracking for event staffing, built on Google Workspace and n8n.';
@@ -37,7 +45,8 @@ const screenshots = [
   },
   {
     src: '/projects/event-resource-system/workflow.png',
-    caption: 'Part of one automation: an application is checked for duplicates.',
+    caption:
+      'Part of one automation: an application is checked for duplicates.',
   },
 ];
 
@@ -85,8 +94,7 @@ const architecture = [
   ],
 ];
 
-const card =
-  'rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60';
+const card = 'rounded-xl border bg-card p-6';
 
 // A full-width band with the home page's container, heading and accent bar.
 // `bleed` goes below the container, edge to edge.
@@ -100,8 +108,8 @@ function Section({
   bleed?: React.ReactNode;
 }) {
   return (
-    <section className="w-full border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
-      <div className="container mx-auto space-y-12 px-6 lg:px-8">
+    <section className="w-full py-16 md:py-20">
+      <div className="mx-auto w-full max-w-6xl space-y-10 px-5 sm:px-8">
         <div className="space-y-4">
           <SectionHeading>{title}</SectionHeading>
         </div>
@@ -116,32 +124,29 @@ export default function EventResourceSystemPage() {
   return (
     <>
       <Navbar />
-      <main id="main" tabIndex={-1} className="alternate leading-relaxed">
-        <div className="relative w-full overflow-hidden border-b border-zinc-200 py-16 md:py-24 dark:border-zinc-800">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-          <div className="container relative mx-auto space-y-6 px-6 lg:px-8">
-            <Link
-              href="/#projects"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-zinc-700 transition-colors hover:text-cyan-700 dark:text-zinc-300 dark:hover:text-cyan-400"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              All projects
-            </Link>
-            <p className="w-fit rounded-full border border-green-600 bg-green-50/50 px-3 py-1 text-xs font-medium text-green-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-green-400">
-              Personal project, tested as a pilot. Not yet used by a real
-              company.
-            </p>
-            <h1 className="w-fit text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl bg-gradient-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-cyan-400 dark:to-emerald-400">
-              Event Resource System
-            </h1>
-            <p className="max-w-2xl text-lg text-muted-foreground md:text-xl/relaxed">
-              Less admin for event companies: one place for your people,
-              suppliers, bookings, contracts and payment tracking.
-            </p>
-          </div>
-        </div>
+      <main id="main" tabIndex={-1} className="leading-relaxed">
+        <PageHeader
+          back={{ href: '/#projects', label: 'All projects' }}
+          title="Event Resource System"
+          details={
+            project && [
+              { label: 'Built with', value: <TechTags tags={project.tags} /> },
+            ]
+          }
+        >
+          <p className="flex w-fit flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-signal/60 bg-signal/10 px-4 py-3 font-medium">
+            <span className="rounded-full bg-signal px-3 py-1 text-xs font-bold tracking-wider text-primary-foreground uppercase">
+              Personal project
+            </span>
+            Tested as a pilot. Not yet used by a real company.
+          </p>
+          <p className="max-w-2xl text-lg text-muted-foreground md:text-xl/relaxed">
+            Less admin for event companies: one place for your people,
+            suppliers, bookings, contracts and payment tracking.
+          </p>
+        </PageHeader>
 
-        <Section title="The problem">
+        <Section title="The Problem">
           <p className="max-w-2xl text-lg text-muted-foreground">
             Staffing an event means a lot of repeated work: collecting
             applications, checking who is free, agreeing rates, chasing signed
@@ -150,7 +155,7 @@ export default function EventResourceSystemPage() {
           </p>
         </Section>
 
-        <Section title="What it handles">
+        <Section title="What It Handles">
           <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tasks.map(([title, text]) => (
               <div key={title} className={`${card} space-y-2`}>
@@ -161,14 +166,12 @@ export default function EventResourceSystemPage() {
           </dl>
         </Section>
 
-        <Section title="You still make the decisions">
+        <Section title="You Still Make the Decisions">
           <ol className="max-w-3xl space-y-3">
             {lifecycle.map(([step, decision]) => (
               <li key={step} className={`${card} grid gap-1 sm:grid-cols-2`}>
                 <span>{step}</span>
-                <span className="font-semibold text-cyan-700 dark:text-cyan-400">
-                  {decision}
-                </span>
+                <span className="font-semibold">{decision}</span>
               </li>
             ))}
           </ol>
@@ -179,16 +182,16 @@ export default function EventResourceSystemPage() {
         </Section>
 
         <Section
-          title="A look inside"
+          title="A Look Inside"
           bleed={<ScreenshotCarousel shots={screenshots} />}
         >
           <p className="text-sm text-muted-foreground">
-            Drag, swipe or use the arrows. Select the middle image to open it full
-            size.
+            Drag, swipe or use the arrows. Select the middle image to open it
+            full size.
           </p>
         </Section>
 
-        <Section title="How it works">
+        <Section title="How It Works">
           <ol className="grid gap-6 md:grid-cols-3">
             {architecture.map(([title, text]) => (
               <li key={title} className={`${card} space-y-2`}>
@@ -198,7 +201,9 @@ export default function EventResourceSystemPage() {
             ))}
           </ol>
           <ul className="max-w-2xl list-disc space-y-2 pl-5 text-muted-foreground">
-            <li>Every record gets a permanent ID, so names never get mixed up.</li>
+            <li>
+              Every record gets a permanent ID, so names never get mixed up.
+            </li>
             <li>
               It is built so that running a step again does not create duplicate
               records.
@@ -210,7 +215,7 @@ export default function EventResourceSystemPage() {
           </ul>
         </Section>
 
-        <Section title="What your company would need">
+        <Section title="What Your Company Would Need">
           <ul className="max-w-2xl list-disc space-y-2 pl-5 text-muted-foreground">
             <li>Google Workspace, and a small server or service to run n8n.</li>
             <li>
@@ -225,14 +230,29 @@ export default function EventResourceSystemPage() {
           </ul>
         </Section>
 
-        <Section title="Could this help your events?">
+        <Section title="Could This Help Your Events?">
           <p className="max-w-2xl text-lg text-muted-foreground">
             Tell me how you handle bookings today and we can see what would fit.
           </p>
-          <Link href="/#contact" className={buttonVariants({ size: 'lg' })}>
+          <Link
+            href="/#contact"
+            className={cn(
+              buttonVariants({
+                size: 'lg',
+                className: 'rounded-full px-6 font-semibold',
+              }),
+            )}
+          >
             Contact me
           </Link>
         </Section>
+        {next?.links.caseStudy && (
+          <NextLink
+            label="Next project"
+            href={next.links.caseStudy}
+            title={next.title}
+          />
+        )}
       </main>
       <Footer />
     </>

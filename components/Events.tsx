@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import type { PortfolioEvent } from '@/lib/events';
 import { formatDate } from '@/lib/format';
 
@@ -12,11 +13,8 @@ const WIDE_COUNT = 6;
 
 export function EventCard({ event }: { event: PortfolioEvent }) {
   return (
-    <Link
-      href={`/events/${event.slug}`}
-      className="group block h-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
-    >
-      <div className="relative aspect-video overflow-hidden">
+    <Link href={`/events/${event.slug}`} className="group block h-full">
+      <div className="relative aspect-video overflow-hidden rounded-xl border">
         <Image
           src={event.coverPhoto!.url}
           alt=""
@@ -25,14 +23,12 @@ export function EventCard({ event }: { event: PortfolioEvent }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
-      <div className="space-y-2 p-6">
-        <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-          {event.name}
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          {[formatDate(event.date), event.role].filter(Boolean).join(' · ')}
-        </p>
-      </div>
+      <h3 className="mt-4 font-display text-2xl font-bold tracking-tight decoration-signal decoration-4 underline-offset-8 group-hover:underline">
+        {event.name}
+      </h3>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {[formatDate(event.date), event.role].filter(Boolean).join(' · ')}
+      </p>
     </Link>
   );
 }
@@ -43,12 +39,11 @@ export function Events({ events }: { events: PortfolioEvent[] }) {
   return (
     <section
       id="events"
-      className="w-full bg-white dark:bg-zinc-950 py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800"
+      className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="mb-16 space-y-4">
+        <div className="mb-10 space-y-3">
           <SectionHeading>Events</SectionHeading>
-          <p className="max-w-2xl text-muted-foreground text-lg">
+          <p className="max-w-2xl text-lg text-muted-foreground">
             Production events I&apos;ve worked on as a freelancer.
           </p>
         </div>
@@ -67,13 +62,12 @@ export function Events({ events }: { events: PortfolioEvent[] }) {
                 : 'mt-12 flex justify-center md:hidden'
             }
           >
-            <Link href="/events" className={buttonVariants({ size: 'lg' })}>
+            <Link href="/events" className={cn(buttonVariants({ size: 'lg', className: 'rounded-full px-6 font-semibold' }))}>
               View all events
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         )}
-      </div>
     </section>
   );
 }

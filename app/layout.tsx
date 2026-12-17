@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Figtree } from 'next/font/google';
 import './globals.css';
 import { SkipLink } from '@/components/SkipLink';
 import { siteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme-provider';
 
-const jetbrainsMono = JetBrains_Mono({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-display',
+});
+
+const body = Figtree({
+  subsets: ['latin'],
+  variable: '--font-body',
 });
 
 export const metadata: Metadata = {
@@ -30,10 +35,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} motion-safe:scroll-smooth`}
+      className={`${display.variable} ${body.variable} motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
-      <body className="antialiased bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors duration-300">
+      <body className="font-sans antialiased transition-colors duration-300">
         <SkipLink />
         <ThemeProvider
           attribute="class"

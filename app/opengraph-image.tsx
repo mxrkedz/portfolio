@@ -16,7 +16,7 @@ export default function Image() {
           justifyContent: 'center',
           padding: 96,
           background: '#121212',
-          color: '#fafafa',
+          color: '#ededed',
         }}
       >
         <div style={{ fontSize: 80 }}>John Mark Pabelico</div>
@@ -25,10 +25,10 @@ export default function Image() {
             width: 240,
             height: 12,
             margin: '32px 0',
-            background: 'linear-gradient(to right, #22d3ee, #34d399)',
+            background: '#ffc933',
           }}
         />
-        <div style={{ fontSize: 40, color: '#a1a1aa' }}>
+        <div style={{ fontSize: 40, color: '#a3a3a3' }}>
           Full Stack Web Developer
         </div>
       </div>

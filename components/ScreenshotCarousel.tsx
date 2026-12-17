@@ -324,7 +324,7 @@ export function ScreenshotCarousel({ shots }: { shots: Screenshot[] }) {
         <a
           href={shot.src}
           target="_blank"
-          className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-cyan-700 dark:hover:text-cyan-400"
+          className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 decoration-signal decoration-2"
         >
           Open full size
         </a>

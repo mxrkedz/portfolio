@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Menu, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -15,6 +15,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+
+// Menu rows arrive one after another.
+const slideIn =
+  'motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-6 motion-safe:duration-300 fill-mode-both';
 
 export default function Navbar({ showEvents }: { showEvents?: boolean }) {
   const { setTheme, resolvedTheme } = useTheme();
@@ -65,13 +69,13 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-14 items-center justify-between px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Logo */}
         <div className="flex items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 font-bold text-lg tracking-tighter"
+            className="flex items-center gap-2 font-display text-lg font-bold tracking-tight"
           >
             <Image
               src="/logo.png"
@@ -95,7 +99,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               aria-current={
                 onHome && link.href === `/#${active}` ? 'location' : undefined
               }
-              className="transition-colors hover:text-cyan-700 dark:hover:text-cyan-400 text-muted-foreground aria-[current]:text-cyan-700 dark:aria-[current]:text-cyan-400"
+              className="py-1 text-muted-foreground underline-offset-8 transition-colors hover:text-foreground aria-[current]:text-foreground aria-[current]:underline aria-[current]:decoration-signal aria-[current]:decoration-2"
             >
               {link.name}
             </Link>
@@ -108,7 +112,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
             variant="ghost"
             size="icon"
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-            className="text-zinc-800 dark:text-zinc-200"
+            className="rounded-full"
           >
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
@@ -118,7 +122,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
           <Link
             href="/#contact"
             onClick={scrollHere}
-            className={cn(buttonVariants({ size: 'lg' }), 'font-bold')}
+            className={cn(buttonVariants({ size: 'lg' }), 'rounded-full px-5 font-semibold')}
           >
             Contact Me
           </Link>
@@ -138,9 +142,14 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="outline" size="icon" />}
+              render={<Button variant="ghost" size="icon" className="rounded-full" />}
             >
-              <Menu className="h-[1.2rem] w-[1.2rem]" />
+              {/* Three lines that fold into a cross while the menu is open. */}
+              <span aria-hidden className="relative block h-3.5 w-5">
+                <span className="absolute left-0 h-0.5 rounded-full bg-current transition-all duration-300 motion-reduce:transition-none top-0 w-5 group-aria-expanded/button:top-1.5 group-aria-expanded/button:rotate-45" />
+                <span className="absolute left-0 h-0.5 rounded-full bg-current transition-all duration-300 motion-reduce:transition-none top-1.5 w-3.5 group-hover/button:w-5 group-aria-expanded/button:opacity-0" />
+                <span className="absolute left-0 h-0.5 rounded-full bg-current transition-all duration-300 motion-reduce:transition-none top-3 w-5 group-aria-expanded/button:top-1.5 group-aria-expanded/button:-rotate-45" />
+              </span>
               <span className="sr-only">Toggle menu</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -153,12 +162,14 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 section.focus({ preventScroll: true });
                 return false;
               }}
-              className="w-56 dark:bg-zinc-950 dark:border-zinc-800"
+              sideOffset={14}
+              className="w-[calc(100vw-2.5rem)] max-w-xs rounded-2xl p-2 shadow-2xl duration-300 data-closed:duration-200"
             >
-              {navLinks.map((link) => (
+              {navLinks.map((link, index) => (
                 <DropdownMenuItem
                   key={link.name}
-                  className="cursor-pointer"
+                  className={cn('cursor-pointer text-base font-semibold', slideIn)}
+                  style={{ animationDelay: `${80 + index * 60}ms` }}
                   render={<Link href={link.href} />}
                   onClick={(event) => {
                     choose(link.href);
@@ -171,8 +182,10 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               <DropdownMenuItem
                 className={cn(
                   buttonVariants(),
-                  'w-full cursor-pointer justify-center font-bold focus:bg-primary/80 focus:text-primary-foreground'
+                  'mt-1 h-11 w-full cursor-pointer justify-center rounded-full font-bold focus:bg-primary/80 focus:text-primary-foreground',
+                  slideIn
                 )}
+                style={{ animationDelay: `${80 + navLinks.length * 60}ms` }}
                 render={<Link href="/#contact" />}
                 onClick={(event) => {
                   choose('/#contact');
