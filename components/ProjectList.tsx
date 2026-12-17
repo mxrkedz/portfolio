@@ -41,7 +41,6 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                     <p className="mt-3 max-w-[60ch] text-muted-foreground">{description}</p>
                   </span>
                   <span className="block md:pt-2">
-                    <span className="block text-sm text-muted-foreground">Built with</span>
                     <TechTags tags={tags} />
                   </span>
                 </span>

@@ -16,7 +16,8 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] w-full flex-col py-16"
+      // Pulled up under the floating nav, so the grain runs behind it.
+      className="relative isolate -mt-18 flex min-h-svh w-full flex-col pt-34 pb-16"
     >
       <HeroBackdrop />
       <div className="mx-auto my-auto grid w-full max-w-6xl items-center px-5 sm:px-8 gap-8 md:grid-cols-[1.35fr_1fr] md:gap-10 lg:gap-16">
@@ -42,7 +43,7 @@ export function Hero() {
                 href="#projects"
                 className={cn(buttonVariants({
                   size: 'lg',
-                  className: 'rounded-full px-6 font-semibold',
+                  className: 'glass-rim rounded-full px-6 font-semibold shadow-lg shadow-signal/20',
                 }))}
               >
                 See my work
@@ -54,7 +55,7 @@ export function Hero() {
                   className={cn(buttonVariants({
                     size: 'lg',
                     variant: 'outline',
-                    className: 'rounded-full px-6',
+                    className: 'glass rounded-full bg-transparent px-6 dark:bg-transparent',
                   }))}
                 >
                   <Download aria-hidden />
@@ -65,7 +66,7 @@ export function Hero() {
                 href="#contact"
                 className={cn(
                   buttonVariants({ size: 'lg', variant: 'outline' }),
-                  'rounded-full px-6 font-semibold md:hidden'
+                  'glass rounded-full bg-transparent px-6 font-semibold shadow-lg shadow-black/5 md:hidden dark:bg-transparent dark:shadow-black/30'
                 )}
               >
                 Contact Me

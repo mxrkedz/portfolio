@@ -5,7 +5,7 @@ import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { NextLink } from '@/components/NextLink';
 import { PageHeader } from '@/components/PageHeader';
-import { ScreenshotCarousel } from '@/components/ScreenshotCarousel';
+import { ScreenshotGrid, type Screenshot } from '@/components/ScreenshotGrid';
 import { TechTags } from '@/components/TechTags';
 import { buttonVariants } from '@/components/ui/button';
 import { nextProject, projects } from '@/lib/projects';
@@ -23,30 +23,51 @@ export const metadata: Metadata = {
   description,
 };
 
-// Images are in public/projects/event-resource-system/.
-const screenshots = [
+// Images are in public/projects/event-resource-system/. Each sits in a frame
+// filled with its own edge colour, like the Dragon AI case study's panels.
+// `wide` spans both columns at its natural shape.
+const img = (name: string) => `/projects/event-resource-system/${name}.png`;
+const screenshots: Screenshot[] = [
   {
-    src: '/projects/event-resource-system/form.png',
+    src: img('form'),
+    width: 813,
+    height: 932,
+    background: '#eeedfc',
+    alt: 'A Google Form titled Freelancer Application, asking for name, email and mobile number.',
     caption: 'People apply through an online form.',
   },
   {
-    src: '/projects/event-resource-system/resources.png',
-    caption: 'One list of everyone you book, with their approval level.',
+    src: img('contract'),
+    width: 780,
+    height: 762,
     background: '#ffffff',
-  },
-  {
-    src: '/projects/event-resource-system/reports.png',
-    caption: 'Live counts of applications, people and projects.',
-    background: '#ffffff',
-  },
-  {
-    src: '/projects/event-resource-system/contract.png',
+    alt: 'A services agreement filled in from a template, with the event, fees and payment terms.',
     caption: 'A contract drafted from a template.',
   },
   {
-    src: '/projects/event-resource-system/workflow.png',
-    caption:
-      'Part of one automation: an application is checked for duplicates.',
+    src: img('reports'),
+    width: 912,
+    height: 722,
+    background: '#ffffff',
+    alt: 'A report sheet with counts of applications, people and projects.',
+    caption: 'Live counts of applications, people and projects.',
+  },
+  {
+    src: img('resources'),
+    width: 747,
+    height: 316,
+    background: '#ffffff',
+    alt: 'A spreadsheet listing people with their approval level.',
+    caption: 'One list of everyone you book, with their approval level.',
+  },
+  {
+    src: img('workflow'),
+    width: 1515,
+    height: 235,
+    background: '#1b1b1b',
+    alt: 'An n8n workflow: nodes in a row that check a new application for duplicates.',
+    caption: 'Part of one automation: an application is checked for duplicates.',
+    wide: true,
   },
 ];
 
@@ -97,16 +118,7 @@ const architecture = [
 const card = 'rounded-xl border bg-card p-6';
 
 // A full-width band with the home page's container, heading and accent bar.
-// `bleed` goes below the container, edge to edge.
-function Section({
-  title,
-  children,
-  bleed,
-}: {
-  title: string;
-  children: React.ReactNode;
-  bleed?: React.ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="w-full py-16 md:py-20">
       <div className="mx-auto w-full max-w-6xl space-y-10 px-5 sm:px-8">
@@ -115,7 +127,6 @@ function Section({
         </div>
         {children}
       </div>
-      {bleed && <div className="mt-12">{bleed}</div>}
     </section>
   );
 }
@@ -181,14 +192,11 @@ export default function EventResourceSystemPage() {
           </p>
         </Section>
 
-        <Section
-          title="A Look Inside"
-          bleed={<ScreenshotCarousel shots={screenshots} />}
-        >
-          <p className="text-sm text-muted-foreground">
-            Drag, swipe or use the arrows. Select the middle image to open it
-            full size.
+        <Section title="A Look Inside">
+          <p className="max-w-2xl text-lg text-muted-foreground">
+            Sample data only. Select a screenshot to see it larger.
           </p>
+          <ScreenshotGrid shots={screenshots} label="Event Resource System screenshots" />
         </Section>
 
         <Section title="How It Works">

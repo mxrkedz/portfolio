@@ -3,7 +3,8 @@ import { socials } from '@/lib/socials';
 
 export function Footer() {
   return (
-    <footer className="w-full border-t">
+    // Extra room at the bottom, so the dock never covers the footer.
+    <footer className="w-full border-t pb-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
         <p className="text-sm text-muted-foreground">
           &copy; {new Date().getFullYear()} John Mark Pabelico
