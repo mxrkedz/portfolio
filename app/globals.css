@@ -5,11 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-zinc-950: #121212;
+  --color-signal: #ffc933;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -36,58 +36,47 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: var(--color-cyan-600);
+  --background: #f6f7fa;
+  --foreground: #14204a;
+  --card: #ffffff;
+  --card-foreground: #14204a;
+  --popover: #ffffff;
+  --popover-foreground: #14204a;
+  --primary: #ffc933;
+  --primary-foreground: #14204a;
+  --secondary: #eceef4;
+  --secondary-foreground: #14204a;
+  --muted: #eceef4;
+  --muted-foreground: #525b75;
+  --accent: #eceef4;
+  --accent-foreground: #14204a;
+  --destructive: oklch(0.54 0.22 27);
+  --border: #d8dce7;
+  --input: #d8dce7;
+  --ring: #14204a;
   --radius: 0.625rem;
 }
 
+/* Charcoal rather than black. */
 .dark {
   --background: #121212;
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
+  --foreground: #ededed;
+  --card: #1a1a1a;
+  --card-foreground: #ededed;
+  --popover: #1a1a1a;
+  --popover-foreground: #ededed;
+  --primary: #ffc933;
+  --primary-foreground: #121212;
+  --secondary: #242424;
+  --secondary-foreground: #ededed;
+  --muted: #242424;
+  --muted-foreground: #a3a3a3;
+  --accent: #242424;
+  --accent-foreground: #ededed;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: var(--color-cyan-400);
-}
-
-/* Shades every other section. Unlayered, so it beats the sections' own
-   background utilities. The darker grey keeps small text readable. */
-.alternate > section:nth-child(even) {
-  background-color: var(--color-zinc-100);
-  --muted-foreground: var(--color-zinc-600);
-}
-
-.dark .alternate > section:nth-child(even) {
-  background-color: #1a1a1a;
-  --muted-foreground: oklch(0.705 0.015 286.067);
+  --border: #2e2e2e;
+  --input: #3d3d3d;
+  --ring: #ffc933;
 }
 
 @layer base {
@@ -97,8 +86,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  ::selection {
+    background: #ffc933;
+    color: #14204a;
+  }
   section[id] {
-    @apply scroll-mt-14;
+    @apply scroll-mt-16;
   }
   /* No page scrolling behind the photo viewer. */
   html:has(dialog[open]) {
@@ -106,5 +99,15 @@
   }
   section[id]:focus {
     outline: none;
+  }
+}
+
+/* The light drifting behind the header. */
+@keyframes drift {
+  from {
+    transform: translate(-25%, -10%) scale(0.9);
+  }
+  to {
+    transform: translate(25%, 20%) scale(1.15);
   }
 }

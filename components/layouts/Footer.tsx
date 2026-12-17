@@ -1,43 +1,25 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { socials } from '@/lib/socials';
 
 export function Footer() {
   return (
-    <footer className="w-full bg-zinc-950 border-t border-zinc-800">
-      <div className="container mx-auto px-6 py-12 md:py-16 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={24}
-              height={24}
-              className="h-6 w-6 object-contain invert"
-            />
-            <span className="text-lg font-bold tracking-tight text-zinc-100">
-              MXRKEDZ
-            </span>
-          </div>
-          <nav aria-label="Social links" className="flex gap-1">
-            {socials.map(({ name, href, Icon }) => (
-              <Link
-                key={name}
-                href={href}
-                aria-label={name}
-                className="flex h-11 w-11 items-center justify-center text-zinc-400 hover:text-white"
-              >
-                <Icon className="h-5 w-5" />
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="mt-12 border-t border-zinc-900 pt-8">
-          <p className="text-center text-xs leading-5 text-zinc-400">
-            &copy; Copyright {new Date().getFullYear()}. Made by{' '}
-            <span className="font-bold">John Mark Pabelico</span>.
-          </p>
-        </div>
+    <footer className="w-full border-t">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
+        <p className="text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} John Mark Pabelico
+        </p>
+        <nav aria-label="Social links" className="flex gap-1">
+          {socials.map(({ name, href, Icon }) => (
+            <Link
+              key={name}
+              href={href}
+              aria-label={name}
+              className="flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground"
+            >
+              <Icon className="h-5 w-5" />
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

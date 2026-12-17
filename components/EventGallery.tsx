@@ -35,7 +35,7 @@ export function EventGallery({
                 setOpen(true);
                 dialog.current?.showModal();
               }}
-              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-900"
+              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-xl border bg-muted"
             >
               <Image
                 src={item.url}

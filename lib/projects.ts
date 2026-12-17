@@ -1,0 +1,30 @@
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  links: { demo?: string; github?: string; caseStudy?: string };
+};
+
+// Shown in this order on the home page. Projects with a case study get a
+// "Next project" link at the bottom of their page, once there are two or more.
+export const projects: Project[] = [
+  {
+    title: 'Event Resource System',
+    description:
+      'Automates applications, bookings, contracts and payment tracking for event staffing. A personal project, tested as a pilot.',
+    image: '/projects/event-resource-system/cover.svg',
+    tags: ['n8n', 'Google Sheets', 'Google Forms', 'Apps Script', 'Gmail'],
+    links: {
+      caseStudy: '/projects/event-resource-system',
+    },
+  },
+];
+
+// The case study after this one, wrapping round to the first.
+export function nextProject(caseStudy: string) {
+  const pages = projects.filter((p) => p.links.caseStudy);
+  if (pages.length < 2) return undefined;
+  const i = pages.findIndex((p) => p.links.caseStudy === caseStudy);
+  return pages[(i + 1) % pages.length];
+}

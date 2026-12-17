@@ -9,8 +9,8 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main" tabIndex={-1} className="container mx-auto flex min-h-[70vh] flex-col items-start justify-center gap-6 px-6 lg:px-8">
-        <h1 className="text-4xl font-bold sm:text-5xl">Page not found</h1>
+      <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-6xl min-h-[70vh] flex-col items-start justify-center gap-6 px-5 sm:px-8">
+        <h1 className="font-display text-5xl font-extrabold tracking-[-0.04em] sm:text-7xl">Page not found</h1>
         <p className="max-w-md text-lg text-muted-foreground">
           This page doesn&apos;t exist or has been removed.
         </p>
