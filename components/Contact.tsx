@@ -82,7 +82,7 @@ export function Contact() {
                     key={name}
                     href={href}
                     aria-label={name}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border glass text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                   >
                     <Icon className="h-5 w-5" />
                   </Link>

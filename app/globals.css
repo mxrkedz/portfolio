@@ -91,7 +91,8 @@
     color: #14204a;
   }
   section[id] {
-    @apply scroll-mt-16;
+    /* A little room above a section you jump to. */
+    @apply scroll-mt-6;
   }
   /* No page scrolling behind the photo viewer. */
   html:has(dialog[open]) {
@@ -102,12 +103,95 @@
   }
 }
 
-/* The light drifting behind the header. */
-@keyframes drift {
-  from {
-    transform: translate(-25%, -10%) scale(0.9);
+/*
+ * Liquid glass, in the style of iOS: the page shows through, blurred and a
+ * little more saturated, under a faint white tint. A bright edge along the
+ * top and a soft sheen make it read as a curved pane. Only background-image
+ * is set, so a bg-* colour class can still sit underneath (or bg-transparent
+ * to clear one), and the outer shadow is left to shadow-* classes.
+ */
+@layer components {
+  .glass,
+  .glass-rim {
+    position: relative;
+    isolation: isolate;
   }
-  to {
-    transform: translate(25%, 20%) scale(1.15);
+  .glass {
+    border-color: rgb(255 255 255 / 0.65);
+    background-image: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.75),
+      rgb(255 255 255 / 0.5)
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(190%);
+    backdrop-filter: blur(16px) saturate(190%);
+  }
+  /* The sheen: light pooling in the top half. */
+  .glass::before,
+  .glass-rim::before,
+  .glass-rim::after,
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .glass::before {
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.5),
+      rgb(255 255 255 / 0) 55%
+    );
+  }
+  /* The rim: a bright top edge, a faint bottom one, light caught inside. */
+  .glass::after {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -1px 1px rgb(255 255 255 / 0.35),
+      inset 0 0 14px rgb(255 255 255 / 0.3);
+  }
+  .dark .glass {
+    border-color: rgb(255 255 255 / 0.14);
+    background-image: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.13),
+      rgb(255 255 255 / 0.04)
+    );
+  }
+  .dark .glass::before {
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.09),
+      rgb(255 255 255 / 0) 55%
+    );
+  }
+  .dark .glass::after {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      inset 0 -1px 1px rgb(255 255 255 / 0.06),
+      inset 0 0 14px rgb(255 255 255 / 0.05);
+  }
+}
+
+/*
+ * The same sheen and rim with no tint or blur, for solid buttons, so a yellow
+ * button reads as a coloured drop of the nav's glass. Fainter sheen, so the
+ * colour stays true; it doesn't change between themes.
+ */
+@layer components {
+  .glass-rim::before {
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.32),
+      rgb(255 255 255 / 0) 55%
+    );
+  }
+  .glass-rim::after {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      inset 0 -1px 1px rgb(0 0 0 / 0.12),
+      inset 0 0 10px rgb(255 255 255 / 0.18);
   }
 }
