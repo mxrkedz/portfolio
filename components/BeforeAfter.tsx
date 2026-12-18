@@ -7,14 +7,18 @@ import { cn } from '@/lib/utils';
 
 export type Shot = { src: string; width: number; height: number; alt: string };
 
-const sides = [
+// The two labels under each pair: [name, what it is]. A case study can pass
+// its own; the default is the Dragon AI wording.
+export type Sides = readonly [readonly [string, string], readonly [string, string]];
+
+const defaultSides: Sides = [
   ['Before', 'dragonai.ph'],
   ['After', 'redesign concept'],
-] as const;
+];
 
 const frame = 'overflow-hidden rounded-xl border bg-[#09090b]';
 
-function Caption({ side }: { side: (typeof sides)[number] }) {
+function Caption({ side }: { side: Sides[number] }) {
   return (
     <figcaption className="text-sm text-muted-foreground">
       <span className="font-semibold text-foreground">{side[0]}</span> {side[1]}
@@ -27,9 +31,11 @@ function Caption({ side }: { side: (typeof sides)[number] }) {
 export function FirstScreens({
   groups,
   label,
+  sides = defaultSides,
 }: {
   groups: { title: string; narrow?: boolean; before: Shot; after: Shot }[];
   label: string;
+  sides?: Sides;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const frames = useRef<(HTMLButtonElement | null)[]>([]);
@@ -104,7 +110,15 @@ const TRAVEL = 'md:motion-safe:h-[260vh]';
 // pictures. On wider screens they are held in place while the page scrolls,
 // and both move through their length together: one scroll, no panels to
 // scroll one at a time. With reduced motion they are two panels to scroll.
-export function ScrollCompare({ before, after }: { before: Shot; after: Shot }) {
+export function ScrollCompare({
+  before,
+  after,
+  sides = defaultSides,
+}: {
+  before: Shot;
+  after: Shot;
+  sides?: Sides;
+}) {
   const track = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const windows = useRef<(HTMLDivElement | null)[]>([]);

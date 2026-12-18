@@ -10,6 +10,18 @@ export type Project = {
 // "Next project" link at the bottom of their page, once there are two or more.
 export const projects: Project[] = [
   {
+    title: 'Mokidex',
+    description:
+      'A market tracker for the Moku collections on Ronin: live floor prices, sales and what any wallet is worth, without connecting one. A fan project, not affiliated with Moku.',
+    image: '/projects/mokidex/after-desktop.webp',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GraphQL'],
+    links: {
+      caseStudy: '/projects/mokidex',
+      demo: 'https://mokidex.vercel.app',
+      github: 'https://github.com/mxrkedz/mokidex',
+    },
+  },
+  {
     title: 'Event Resource System',
     description:
       'Automates applications, bookings, contracts and payment tracking for event staffing. A personal project, tested as a pilot.',
