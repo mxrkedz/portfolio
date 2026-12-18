@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import { FirstScreens, ScrollCompare } from '@/components/BeforeAfter';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { NextLink } from '@/components/NextLink';
@@ -110,63 +110,6 @@ function LiveButton() {
   );
 }
 
-type Shot = { src: string; width: number; height: number; alt: string };
-
-// A labelled before/after pair. `scroll` puts each image in a fixed-height
-// panel you can scroll, for the full-length screenshots.
-function Pair({
-  before,
-  after,
-  scroll,
-  narrow,
-}: {
-  before: Shot;
-  after: Shot;
-  scroll?: boolean;
-  narrow?: boolean;
-}) {
-  return (
-    <div className={cn('grid gap-6 md:grid-cols-2', narrow && 'mx-auto max-w-2xl grid-cols-2')}>
-      {(
-        [
-          ['Before', 'dragonai.ph', before],
-          ['After', 'redesign concept', after],
-        ] as const
-      ).map(([label, note, shot]) => {
-        const image = (
-          <Image
-            src={shot.src}
-            width={shot.width}
-            height={shot.height}
-            alt={shot.alt}
-            sizes={narrow ? '(min-width: 768px) 320px, 50vw' : '(min-width: 768px) 560px, 100vw'}
-            className="block h-auto w-full"
-          />
-        );
-        return (
-          <figure key={label} className="space-y-3">
-            {scroll ? (
-              <div
-                tabIndex={0}
-                role="region"
-                aria-label={`${label}: ${note}, full length`}
-                className="h-[32rem] overflow-y-auto rounded-xl border bg-[#09090b] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:h-[40rem]"
-              >
-                {image}
-              </div>
-            ) : (
-              <div className="overflow-hidden rounded-xl border bg-[#09090b]">{image}</div>
-            )}
-            <figcaption className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{label}</span> {note}
-            </figcaption>
-          </figure>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function DragonAiRedesignPage() {
   return (
     <>
@@ -232,43 +175,46 @@ export default function DragonAiRedesignPage() {
         </Section>
 
         <Section title="Before and After">
-          <div className="space-y-12">
-            <div className="space-y-4">
-              <h3 className="text-lg font-bold">First screen, desktop</h3>
-              <Pair
-                before={{
+          <p className="max-w-2xl text-lg text-muted-foreground">
+            Select a screenshot to see it larger, then step between before and
+            after.
+          </p>
+          <FirstScreens
+            label="Dragon AI redesign, before and after"
+            groups={[
+              {
+                title: 'First screen, desktop',
+                before: {
                   src: img('before-desktop'),
                   width: 1440,
                   height: 900,
                   alt: 'Original dragonai.ph homepage: rounded headline, large 3D logo on the right, carousel arrows on both edges.',
-                }}
-                after={{
+                },
+                after: {
                   src: img('after-desktop'),
                   width: 1440,
                   height: 900,
                   alt: 'Redesigned homepage: condensed uppercase headline and a Honor of Kings billboard photo as a campaign spotlight.',
-                }}
-              />
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-lg font-bold">First screen, phone</h3>
-              <Pair
-                narrow
-                before={{
+                },
+              },
+              {
+                title: 'First screen, phone',
+                narrow: true,
+                before: {
                   src: img('before-mobile'),
                   width: 390,
                   height: 844,
                   alt: 'Original homepage on a phone.',
-                }}
-                after={{
+                },
+                after: {
                   src: img('after-mobile'),
                   width: 390,
                   height: 844,
                   alt: 'Redesigned homepage on a phone.',
-                }}
-              />
-            </div>
-          </div>
+                },
+              },
+            ]}
+          />
         </Section>
 
         <Section title="What I Changed, and Why">
@@ -287,10 +233,10 @@ export default function DragonAiRedesignPage() {
 
         <Section title="The Whole Homepage">
           <p className="max-w-2xl text-lg text-muted-foreground">
-            The section order is the same in both. Scroll each panel to compare.
+            The section order is the same in both, so the two pages line up side
+            by side from top to bottom.
           </p>
-          <Pair
-            scroll
+          <ScrollCompare
             before={{
               src: img('before-full'),
               width: 900,
