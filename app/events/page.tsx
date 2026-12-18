@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { EventCard } from '@/components/Events';
+import { EventGrid } from '@/components/Events';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { PageHeader } from '@/components/PageHeader';
@@ -25,13 +25,7 @@ export default async function EventsPage() {
         <section className="mx-auto w-full max-w-6xl py-16 md:py-20">
           <div className="px-5 sm:px-8">
             {events.length ? (
-              <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {events.map((event) => (
-                  <li key={event.slug}>
-                    <EventCard event={event} />
-                  </li>
-                ))}
-              </ul>
+              <EventGrid events={events} />
             ) : (
               <p className="text-muted-foreground">No events yet.</p>
             )}

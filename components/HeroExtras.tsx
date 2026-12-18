@@ -18,7 +18,7 @@ export function HeroBackdrop() {
 
 export function SocialRow() {
   return (
-    <nav aria-label="Social links" className="mt-6 flex justify-center gap-3 md:hidden">
+    <nav aria-label="Social links" className="mt-7 flex gap-3">
       {socials.map(({ name, href, Icon }) => (
         <a
           key={name}

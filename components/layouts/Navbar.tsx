@@ -101,7 +101,11 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
     document.getElementById('main')?.focus({ preventScroll: true });
   };
   const dockLink =
-    'flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-signal/25 aria-[current]:text-foreground';
+    'group/dock flex h-10 min-w-10 items-center justify-center rounded-full px-[0.6875rem] text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-signal/25 aria-[current]:text-foreground';
+  // The name of the section you're in opens out beside its icon. Not on
+  // phones, where the dock would reach the back-to-top button.
+  const dockLabel =
+    'hidden grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none group-aria-[current]/dock:grid-cols-[1fr] sm:grid';
 
   return (
     <>
@@ -270,7 +274,12 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               }
               className={dockLink}
             >
-              <Icon className="size-[1.15rem]" aria-hidden />
+              <Icon className="size-[1.15rem] shrink-0" aria-hidden />
+              <span aria-hidden className={dockLabel}>
+                <span className="overflow-hidden text-sm font-semibold whitespace-nowrap">
+                  <span className="pr-0.5 pl-2">{name}</span>
+                </span>
+              </span>
             </Link>
           ))}
           <Link
