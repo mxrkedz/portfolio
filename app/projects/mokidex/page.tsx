@@ -5,7 +5,6 @@ import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { NextLink } from '@/components/NextLink';
 import { PageHeader } from '@/components/PageHeader';
-import { ScreenshotGrid } from '@/components/ScreenshotGrid';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TechTags } from '@/components/TechTags';
 import { buttonVariants } from '@/components/ui/button';
@@ -27,8 +26,8 @@ export const metadata: Metadata = {
   description,
 };
 
-// Images are in public/projects/mokidex/. The "before" pair was taken from
-// mokidex.vercel.app on 2026-12-18, while it still served the first version.
+// Images are in public/projects/mokidex/, taken from mokidex.vercel.app on
+// 2026-12-18: the "before" pair while it still served the first version.
 const img = (name: string) => `/projects/mokidex/${name}.webp`;
 
 const before: { desktop: Shot; mobile: Shot } = {
@@ -46,13 +45,22 @@ const before: { desktop: Shot; mobile: Shot } = {
   },
 };
 
-// TODO: add the "after" pair once the redesign is live on mokidex.vercel.app.
-// Save the first screen at the same sizes as the "before" pair, as
-// after-desktop.webp (1389 x 868) and after-mobile.webp (500 x 992), then
-// replace `null` with { desktop: {...}, mobile: {...} } like `before` above.
-// The section below switches from "Where It Started" to "Before and After"
-// on its own. The cover in lib/projects.ts can move to after-desktop.webp too.
-const after = null as { desktop: Shot; mobile: Shot } | null;
+// The "after" pair is the same first screen from the live redesign, taken
+// the same day, with the browser scrollbar cropped off the right edge.
+const after: { desktop: Shot; mobile: Shot } = {
+  desktop: {
+    src: img('after-desktop'),
+    width: 1374,
+    height: 868,
+    alt: 'Redesigned Mokidex on a desktop: a blue hero with a one-sentence headline, a wallet lookup, and three cards showing the live floor of each collection.',
+  },
+  mobile: {
+    src: img('after-mobile'),
+    width: 484,
+    height: 992,
+    alt: 'Redesigned Mokidex on a phone: the same headline and wallet lookup, the three floor cards, and a tab bar along the bottom.',
+  },
+};
 
 const sides: Sides = [
   ['Before', 'first version'],
@@ -250,53 +258,29 @@ export default function MokidexPage() {
           </dl>
         </Section>
 
-        {after ? (
-          <Section title="Before and After">
-            <p className="max-w-2xl text-lg text-muted-foreground">
-              Select a screenshot to see it larger, then step between before and
-              after.
-            </p>
-            <FirstScreens
-              label="Mokidex, before and after"
-              sides={sides}
-              groups={[
-                {
-                  title: 'First screen, desktop',
-                  before: before.desktop,
-                  after: after.desktop,
-                },
-                {
-                  title: 'First screen, phone',
-                  narrow: true,
-                  before: before.mobile,
-                  after: after.mobile,
-                },
-              ]}
-            />
-          </Section>
-        ) : (
-          <Section title="Where It Started">
-            <p className="max-w-2xl text-lg text-muted-foreground">
-              The first version, as it looked before the redesign. Select a
-              screenshot to see it larger.
-            </p>
-            <ScreenshotGrid
-              label="Mokidex, first version"
-              shots={[
-                {
-                  ...before.desktop,
-                  background: '#0a0a0a',
-                  caption: 'The dashboard on a desktop.',
-                },
-                {
-                  ...before.mobile,
-                  background: '#0a0a0a',
-                  caption: 'The same dashboard on a phone.',
-                },
-              ]}
-            />
-          </Section>
-        )}
+        <Section title="Before and After">
+          <p className="max-w-2xl text-lg text-muted-foreground">
+            Select a screenshot to see it larger, then step between before and
+            after.
+          </p>
+          <FirstScreens
+            label="Mokidex, before and after"
+            sides={sides}
+            groups={[
+              {
+                title: 'First screen, desktop',
+                before: before.desktop,
+                after: after.desktop,
+              },
+              {
+                title: 'First screen, phone',
+                narrow: true,
+                before: before.mobile,
+                after: after.mobile,
+              },
+            ]}
+          />
+        </Section>
 
         <Section title="What I Changed, and Why">
           <ol className="grid gap-6 md:grid-cols-2">

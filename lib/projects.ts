@@ -13,7 +13,7 @@ export const projects: Project[] = [
     title: 'Mokidex',
     description:
       'A market tracker for the Moku collections on Ronin: live floor prices, sales and what any wallet is worth, without connecting one. A fan project, not affiliated with Moku.',
-    image: '/projects/mokidex/cover.svg',
+    image: '/projects/mokidex/after-desktop.webp',
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GraphQL'],
     links: {
       caseStudy: '/projects/mokidex',
