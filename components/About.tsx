@@ -1,66 +1,57 @@
+import { Prompter } from '@/components/Prompter';
 import { SectionHeading } from '@/components/SectionHeading';
-import { TechTags } from '@/components/TechTags';
+
+const statement =
+  'I’m an Information Technology graduate who builds for the web end to end: interfaces in React and Tailwind, backends in Node.js and SQL, and automations in n8n. I also have a background in graphic design and video editing, and I freelance on the production crew at live events.';
+
+const skills = [
+  {
+    category: 'Frontend',
+    items: ['React.js', 'Next.js', 'Tailwind CSS', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    category: 'Backend',
+    items: ['Node.js', 'Express.js', 'MongoDB', 'PHP', 'SQL'],
+  },
+  {
+    category: 'Automation',
+    items: ['n8n', 'Google Apps Script'],
+  },
+  {
+    category: 'Core & Tools',
+    items: ['Java', 'C++', 'Git', 'Postman'],
+  },
+];
 
 export function About() {
-  const skills = [
-    {
-      category: 'Frontend',
-      items: [
-        'React.js',
-        'Next.js',
-        'Tailwind CSS',
-        'JavaScript',
-        'HTML',
-        'CSS',
-      ],
-    },
-    {
-      category: 'Backend',
-      items: ['Node.js', 'Express.js', 'MongoDB', 'PHP', 'SQL'],
-    },
-    {
-      category: 'Core & Tools',
-      items: ['Java', 'C++', 'Git', 'Postman'],
-    },
-  ];
   return (
     <section
       id="about"
       className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
       <SectionHeading>About Me</SectionHeading>
-      <div className="mt-10 grid gap-14 md:grid-cols-[1.3fr_1fr]">
-        {/* A larger opening line, then body text in the site's usual muted style. */}
-        <div className="max-w-[58ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
-          <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
-            I am a{' '}
-            <strong>Bachelor of Science in Information Technology</strong>{' '}
-            graduate with a passion for building scalable, user-centric web
-            applications.
-          </p>
-          <p>
-            My journey involves deep diving into full-stack development, from
-            crafting pixel-perfect interfaces with Tailwind &amp; React to
-            architecting robust backends using Node.js &amp; SQL. I also have a
-            creative background in graphic design and video editing, allowing me
-            to bridge the gap between design and engineering.
-          </p>
-          <p>
-            Alongside development, I work as a freelancer on production events.
-          </p>
-        </div>
-        <div className="md:border-l md:pl-10">
-          <h3 className="mb-8 font-display text-2xl font-extrabold tracking-tight md:hidden">
+      <div className="mt-10 grid gap-14 md:grid-cols-[1.3fr_1fr] md:gap-16">
+        {/* One statement, set large: it lights up word by word as it is read. */}
+        <Prompter
+          text={statement}
+          className="max-w-[34ch] font-display text-2xl leading-[1.35] font-medium tracking-tight text-balance sm:text-[2rem]"
+        />
+        <div>
+          <h3 className="mb-4 font-display text-2xl font-extrabold tracking-tight md:hidden">
             Technical Skills
           </h3>
-          <dl className="grid content-start gap-8">
+          {/* A plain table: the group on the left, what's in it on the right. */}
+          <dl className="divide-y border-y">
             {skills.map((group) => (
-              <div key={group.category}>
-                <dt className="font-display text-lg font-bold">
+              <div
+                key={group.category}
+                className="grid grid-cols-[6.5rem_1fr] gap-4 py-4"
+              >
+                <dt className="pt-0.5 text-sm text-muted-foreground">
                   {group.category}
                 </dt>
-                <dd className="mt-1">
-                  <TechTags tags={group.items} />
+                <dd className="leading-relaxed font-medium">
+                  {group.items.join(', ')}
                 </dd>
               </div>
             ))}

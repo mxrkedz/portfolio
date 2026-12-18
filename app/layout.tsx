@@ -5,8 +5,11 @@ import { SkipLink } from '@/components/SkipLink';
 import { siteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme-provider';
 
+// The optical-size axis: big headings get the tighter display cut of the
+// typeface, and small text keeps the sturdier one.
 const display = Bricolage_Grotesque({
   subsets: ['latin'],
+  axes: ['opsz'],
   variable: '--font-display',
 });
 
@@ -17,7 +20,7 @@ const body = Figtree({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Portfolio - John Mark Pabelico',
+  title: 'John Mark Pabelico - Full Stack Web Developer',
   description: 
     'Portfolio of a full stack web developer and freelance event production crew member.',
   openGraph: {

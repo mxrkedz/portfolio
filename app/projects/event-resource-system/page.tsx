@@ -178,14 +178,36 @@ export default function EventResourceSystemPage() {
         </Section>
 
         <Section title="You Still Make the Decisions">
-          <ol className="max-w-3xl space-y-3">
-            {lifecycle.map(([step, decision]) => (
-              <li key={step} className={`${card} grid gap-1 sm:grid-cols-2`}>
-                <span>{step}</span>
-                <span className="font-semibold">{decision}</span>
-              </li>
-            ))}
-          </ol>
+          {/* A numbered line: these do happen in this order. */}
+          <div className="max-w-3xl">
+            <p
+              aria-hidden
+              className="hidden grid-cols-2 gap-x-8 pb-5 pl-12 text-sm text-muted-foreground sm:grid"
+            >
+              <span>What happens</span>
+              <span>Who decides</span>
+            </p>
+            <ol>
+              {lifecycle.map(([step, decision], i) => (
+                <li
+                  key={step}
+                  className="relative grid gap-x-8 gap-y-0.5 pb-8 pl-12 last:pb-0 sm:grid-cols-2"
+                >
+                  {i < lifecycle.length - 1 && (
+                    <span aria-hidden className="absolute top-8 bottom-0 left-[0.9375rem] w-px bg-border" />
+                  )}
+                  <span
+                    aria-hidden
+                    className="absolute top-0 left-0 flex size-8 items-center justify-center rounded-full border bg-card text-sm font-semibold tabular-nums"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="pt-1">{step}</span>
+                  <span className="font-semibold sm:pt-1">{decision}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="max-w-2xl text-muted-foreground">
             The system moves no money, uses no paid AI and never deletes records
             on its own.

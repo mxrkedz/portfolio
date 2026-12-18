@@ -35,7 +35,13 @@ export default async function Page() {
         id="main"
         tabIndex={-1}
       >
-        <Hero />
+        <Hero
+          shows={events.slice(0, 5).map(({ name, slug, coverPhoto }) => ({
+            name,
+            slug,
+            src: coverPhoto!.url,
+          }))}
+        />
         <About />
         <Projects />
         <Events events={events} />

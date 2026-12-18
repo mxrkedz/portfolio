@@ -25,7 +25,7 @@ export function PageHeader({
       </Link>
       <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-start">
         <div className="space-y-6">
-          <h1 className="max-w-[16ch] font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] text-balance sm:text-7xl">
+          <h1 className="max-w-[16ch] font-display text-5xl leading-[0.95] font-extrabold tracking-[-0.025em] text-balance sm:text-7xl">
             {title}
           </h1>
           {children}

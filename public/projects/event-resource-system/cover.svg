@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="monospace" role="img" aria-label="Event Resource System">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Event Resource System">
   <rect width="960" height="540" fill="#09090b"/>
   <g fill="#18181b" stroke="#3f3f46">
     <rect x="60" y="215" width="240" height="110" rx="12"/><rect x="360" y="215" width="240" height="110" rx="12"/><rect x="660" y="215" width="240" height="110" rx="12"/>
   </g>
-  <path d="M308 270h44m-12-10 12 10-12 10M608 270h44m-12-10 12 10-12 10" fill="none" stroke="#22d3ee" stroke-width="4"/>
+  <path d="M308 270h44m-12-10 12 10-12 10M608 270h44m-12-10 12 10-12 10" fill="none" stroke="#ffc933" stroke-width="4"/>
   <g fill="#f4f4f5" font-size="30" text-anchor="middle">
     <text x="180" y="280">Apply</text><text x="480" y="280">Book</text><text x="780" y="280">Track</text>
     <text x="480" y="130" font-size="40" font-weight="bold">Event Resource System</text>

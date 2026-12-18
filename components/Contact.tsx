@@ -9,6 +9,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { socials } from '@/lib/socials';
 
+// The same list as in app/api/contact/route.ts.
+const inquiryTypes = ['Job', 'Freelance project', 'Event crew', 'Other'];
+
 const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
 // `required` lets a spaces-only value through; the API rejects it.
@@ -63,7 +66,7 @@ export function Contact() {
           <div className="flex flex-col space-y-8">
             <div className="space-y-4">
               <p className="font-display text-4xl leading-tight font-bold tracking-[-0.03em] sm:text-5xl">
-                Let&apos;s Work Together.
+                Let&apos;s work together.
               </p>
               <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
                 Have a project in mind or just want to say hi? I&apos;m
@@ -74,7 +77,7 @@ export function Contact() {
             {/* Social Links */}
             <div className="space-y-6">
               <h3 className="text-sm font-semibold text-muted-foreground">
-                Connect on Socials
+                Or find me on
               </h3>
               <div className="flex gap-4">
                 {socials.map(({ name, href, Icon }) => (
@@ -102,7 +105,7 @@ export function Contact() {
                   <Send className="h-8 w-8" />
                 </div>
                 <h3 className="font-display text-2xl font-bold">
-                  Message Sent!
+                  Message sent
                 </h3>
                 <p className="text-muted-foreground">
                   Thanks for reaching out. I&apos;ll get back to you shortly.
@@ -115,7 +118,7 @@ export function Contact() {
                   variant="outline"
                   className="mt-4 rounded-full"
                 >
-                  Send Another
+                  Send another message
                 </Button>
               </div>
             ) : (
@@ -144,7 +147,7 @@ export function Contact() {
                       autoFocus={sentBefore}
                       onChange={rejectBlank}
                       maxLength={100}
-                      placeholder="John Doe"
+                      placeholder="Your name"
                       required
                       className="bg-card"
                     />
@@ -162,31 +165,36 @@ export function Contact() {
                       autoComplete="email"
                     maxLength={200}
                       type="email"
-                      placeholder="john@example.com"
+                      placeholder="you@example.com"
                       required
                       className="bg-card"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label
-                    htmlFor="type"
-                    className="text-sm font-medium"
-                  >
+                {/* One tap instead of a menu. Sent as `type`, as before. */}
+                <fieldset>
+                  <legend className="text-sm font-medium">
                     What is this about?
-                  </label>
-                  <select
-                    id="type"
-                    name="type"
-                    className="h-11 w-full rounded-md border border-zinc-500 bg-card px-2 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
-                  >
-                    <option>Job</option>
-                    <option>Freelance project</option>
-                    <option>Event crew</option>
-                    <option>Other</option>
-                  </select>
-                </div>
+                  </legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {inquiryTypes.map((type, i) => (
+                      <label
+                        key={type}
+                        className="flex min-h-11 cursor-pointer items-center rounded-full border border-zinc-500 bg-card px-4 text-sm font-medium transition-colors hover:border-foreground has-checked:border-signal has-checked:bg-signal has-checked:text-[#14204a] has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                      >
+                        <input
+                          type="radio"
+                          name="type"
+                          value={type}
+                          defaultChecked={i === 0}
+                          className="sr-only"
+                        />
+                        {type}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
 
                 <div className="space-y-2">
                   <label
@@ -200,7 +208,7 @@ export function Contact() {
                     name="subject"
                     onChange={rejectBlank}
                     maxLength={200}
-                    placeholder="Project Inquiry"
+                    placeholder="What you’d like to talk about"
                     required
                     className="bg-card"
                   />
@@ -218,7 +226,7 @@ export function Contact() {
                     name="message"
                     onChange={rejectBlank}
                     maxLength={5000}
-                    placeholder="Tell me about your project..."
+                    placeholder="A few details help me reply well"
                     className="min-h-[150px] bg-card resize-none"
                     required
                   />
@@ -232,7 +240,7 @@ export function Contact() {
                 )}
 
                 <Button type="submit" size="lg" className="rounded-full px-7 font-semibold" aria-disabled={isLoading}>
-                  {isLoading ? 'Sending...' : 'Send Message'}
+                  {isLoading ? 'Sending…' : 'Send message'}
                 </Button>
               </form>
             )}
