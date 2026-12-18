@@ -101,6 +101,9 @@ export function ImageViewer({
   const [zoomed, setZoomed] = useState(false);
   const open = index !== null;
   const image = open ? images[index] : null;
+  // The last file to finish loading. A cached one reports in straight away.
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const loaded = !!image && loadedSrc === image.src;
 
   // The frame's resting box. The stage centres it, so the stage's middle is
   // the frame's, whatever transform the frame has at the moment.
@@ -455,6 +458,11 @@ export function ImageViewer({
               ref={frame}
               className={cn(
                 'glass max-w-full rounded-3xl border p-2 shadow-2xl shadow-black/20 will-change-transform sm:p-3 dark:shadow-black/50',
+                // Everything between the picture and the screen's edges: the
+                // margins, this frame, and a screenshot's own surround.
+                image.background
+                  ? '[--viewer-gap:calc(4rem_+_2px)] sm:[--viewer-gap:calc(7rem_+_2px)]'
+                  : '[--viewer-gap:calc(2.5rem_+_2px)] sm:[--viewer-gap:calc(4.5rem_+_2px)]',
                 zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
               )}
             >
@@ -468,17 +476,54 @@ export function ImageViewer({
                   image.background && 'p-3 sm:p-5'
                 )}
               >
-                <Image
-                  ref={picture}
-                  src={image.src}
-                  width={image.width}
-                  height={image.height}
-                  alt={image.alt}
-                  // Zoomed in, ask for the larger file.
-                  sizes={zoomed ? '400vw' : '95vw'}
-                  draggable={false}
-                  className="h-auto max-h-[calc(100dvh-15rem)] w-auto max-w-[min(100%,72rem)] rounded-xl select-none"
-                />
+                {/* The box takes the picture's final size at once, worked out
+                    from its shape, so the frame never opens small and jumps
+                    when the file arrives. */}
+                <div
+                  aria-busy={!loaded}
+                  style={{
+                    aspectRatio: `${image.width} / ${image.height}`,
+                    width: `min(${image.width}px, 72rem, calc(100vw - var(--viewer-gap)), calc((100dvh - 15rem) * ${image.width / image.height}))`,
+                  }}
+                  className="relative max-w-full overflow-hidden rounded-xl"
+                >
+                  {/* Until the file loads: the thumbnail that is already on
+                      the page, blurred, and a light sweeping across. With no
+                      thumbnail to borrow, a plain panel. */}
+                  <div
+                    aria-hidden
+                    className={cn(
+                      'absolute inset-0 bg-muted transition-opacity duration-500 motion-reduce:transition-none',
+                      loaded && 'opacity-0'
+                    )}
+                  >
+                    <div
+                      ref={(el) => {
+                        const small = thumb(index)?.querySelector('img');
+                        if (el && small?.complete && small.naturalWidth) {
+                          el.style.backgroundImage = `url("${small.currentSrc}")`;
+                        }
+                      }}
+                      className="absolute -inset-4 bg-cover bg-center blur-lg"
+                    />
+                    {!loaded && <div className="skeleton-sweep" />}
+                  </div>
+                  <Image
+                    ref={picture}
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt={image.alt}
+                    // Zoomed in, ask for the larger file.
+                    sizes={zoomed ? '400vw' : '95vw'}
+                    draggable={false}
+                    onLoad={() => setLoadedSrc(image.src)}
+                    className={cn(
+                      'relative block size-full transition-opacity duration-300 select-none motion-reduce:transition-none',
+                      !loaded && 'opacity-0'
+                    )}
+                  />
+                </div>
               </div>
             </div>
           </div>
