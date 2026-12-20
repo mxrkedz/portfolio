@@ -90,7 +90,7 @@ const tasks = [
   ],
   [
     'Contracts',
-    'Contracts are drafted from your template, sent once approved, followed up and filed when signed.',
+    'Contracts are drafted from your template and sent once approved. People sign by returning the PDF by email or by accepting online through a one-time link; signed copies are filed, and unsigned ones followed up.',
   ],
   [
     'Event day',
@@ -262,7 +262,9 @@ export default function EventResourceSystemPage() {
                 steps, in about five minutes. A mock browser holds the
                 database, three forms, an inbox and the workflow runs; you
                 submit forms, pick values in cells and watch the scheduled
-                workflows answer.
+                workflows answer. At the contract you choose how the
+                freelancer signs: a PDF returned by email, or an online
+                acceptance form.
               </p>
               <dl className="space-y-4">
                 {simulationFacts.map(([title, text]) => (
