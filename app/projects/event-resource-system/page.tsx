@@ -1,6 +1,8 @@
 import { SectionHeading } from '@/components/SectionHeading';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { Footer } from '@/components/layouts/Footer';
 import Navbar from '@/components/layouts/Navbar';
 import { NextLink } from '@/components/NextLink';
@@ -14,6 +16,8 @@ import { cn } from '@/lib/utils';
 const href = '/projects/event-resource-system';
 const project = projects.find((p) => p.links.caseStudy === href);
 const next = nextProject(href);
+// The simulation is a separate static site (simulation/ in the system's repo), deployed on Vercel.
+const simulation = 'https://event-resource-simulation.vercel.app';
 
 const description =
   'A case study: applications, bookings, contracts and payment tracking for event staffing, built on Google Workspace and n8n.';
@@ -115,6 +119,18 @@ const architecture = [
   ],
 ];
 
+// What the simulation takes from the real system, and what it only imitates.
+const simulationFacts = [
+  [
+    'Taken from the real system',
+    'Tab and column names, dropdown values, workflow and node names, schedules, email wording, match scores (the real ranking code, run on invented profiles) and the rules that undo a wrong change.',
+  ],
+  [
+    'Mock-up',
+    'The screens, the timing (a scheduled run takes two seconds instead of up to 15 minutes), the shortened workflow diagrams, and every name and amount.',
+  ],
+];
+
 const card = 'rounded-xl border bg-card p-6';
 
 // A full-width band with the home page's container, heading and accent bar.
@@ -128,6 +144,23 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         {children}
       </div>
     </section>
+  );
+}
+
+function SimulationButton({ label = 'Try the simulation' }: { label?: string }) {
+  return (
+    <a
+      href={simulation}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(
+        buttonVariants({ size: 'lg', className: 'rounded-full px-6 font-semibold' }),
+      )}
+    >
+      {label}
+      <ArrowUpRight className="size-4" aria-hidden />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -155,6 +188,13 @@ export default function EventResourceSystemPage() {
             Less admin for event companies: one place for your people,
             suppliers, bookings, contracts and payment tracking.
           </p>
+          <div className="space-y-3">
+            <SimulationButton />
+            <p className="text-sm text-muted-foreground">
+              An interactive simulation of the system I built, with invented
+              data.
+            </p>
+          </div>
         </PageHeader>
 
         <Section title="The Problem">
@@ -210,8 +250,46 @@ export default function EventResourceSystemPage() {
           </div>
           <p className="max-w-2xl text-muted-foreground">
             The system moves no money, uses no paid AI and never deletes records
-            on its own.
+            on its own. In the simulation you play each of these people in turn.
           </p>
+        </Section>
+
+        <Section title="Try the Simulation">
+          <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-center">
+            <div className="space-y-6">
+              <p className="max-w-2xl text-lg text-muted-foreground">
+                Follow one freelancer from application to payment in seven
+                steps, in about five minutes. A mock browser holds the
+                database, three forms, an inbox and the workflow runs; you
+                submit forms, pick values in cells and watch the scheduled
+                workflows answer.
+              </p>
+              <dl className="space-y-4">
+                {simulationFacts.map(([title, text]) => (
+                  <div key={title} className="space-y-1">
+                    <dt className="font-bold">{title}</dt>
+                    <dd className="text-sm text-muted-foreground">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <SimulationButton label="Open the simulation" />
+            </div>
+            <a
+              href={simulation}
+              target="_blank"
+              rel="noreferrer"
+              className="block overflow-hidden rounded-xl border bg-[#cfd5de] transition-opacity hover:opacity-90"
+            >
+              <Image
+                src="/projects/event-resource-system/simulation.png"
+                width={1200}
+                height={630}
+                sizes="(min-width: 768px) 560px, 100vw"
+                alt="The simulation: a spreadsheet of ranked candidate matches beside a dark guide panel that leads through seven steps."
+              />
+              <span className="sr-only">Open the simulation (opens in a new tab)</span>
+            </a>
+          </div>
         </Section>
 
         <Section title="A Look Inside">
@@ -242,6 +320,10 @@ export default function EventResourceSystemPage() {
               Staff notification emails carry IDs and links, not personal
               details.
             </li>
+            <li>
+              Every scheduled run stamps its time on a Workflow Status tab, and
+              any failure emails the admin.
+            </li>
           </ul>
         </Section>
 
@@ -264,17 +346,29 @@ export default function EventResourceSystemPage() {
           <p className="max-w-2xl text-lg text-muted-foreground">
             Tell me how you handle bookings today and we can see what would fit.
           </p>
-          <Link
-            href="/#contact"
-            className={cn(
-              buttonVariants({
-                size: 'lg',
-                className: 'rounded-full px-6 font-semibold',
-              }),
-            )}
-          >
-            Contact me
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/#contact"
+              className={cn(
+                buttonVariants({
+                  size: 'lg',
+                  className: 'rounded-full px-6 font-semibold',
+                }),
+              )}
+            >
+              Contact me
+            </Link>
+            <a
+              href={simulation}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+            >
+              Or try the simulation first
+              <ArrowUpRight className="size-4" aria-hidden />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
         </Section>
         {next?.links.caseStudy && (
           <NextLink

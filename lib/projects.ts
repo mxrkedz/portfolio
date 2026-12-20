@@ -24,11 +24,12 @@ export const projects: Project[] = [
   {
     title: 'Event Resource System',
     description:
-      'Automates applications, bookings, contracts and payment tracking for event staffing. A personal project, tested as a pilot.',
+      'Automates applications, bookings, contracts and payment tracking for event staffing. A personal project, tested as a pilot, with a click-through simulation you can try.',
     image: '/projects/event-resource-system/cover.svg',
     tags: ['n8n', 'Google Sheets', 'Google Forms', 'Apps Script', 'Gmail'],
     links: {
       caseStudy: '/projects/event-resource-system',
+      demo: 'https://event-resource-simulation.vercel.app',
     },
   },
   {
