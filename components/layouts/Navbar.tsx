@@ -41,7 +41,8 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
   // Section chosen in the mobile menu; focus moves into it instead of back to the toggle.
   const chosen = React.useRef<HTMLElement | null>(null);
   const choose = (href: string) => {
-    const section = document.getElementById(href.split('#')[1]);
+    const id = href.split('#')[1];
+    const section = id ? document.getElementById(id) : null;
     if (section) section.tabIndex = -1;
     chosen.current = section;
   };
@@ -84,14 +85,25 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
+  const pathname = usePathname();
+  // On the home page Events scrolls to its section (when there is one);
+  // everywhere else it opens the events page.
   const navLinks = [
     { name: 'Home', href: '/#home', Icon: House },
     { name: 'About', href: '/#about', Icon: UserRound },
     { name: 'Projects', href: '/#projects', Icon: FolderOpen },
-    ...(showEvents
-      ? [{ name: 'Events', href: '/#events', Icon: CalendarDays }]
-      : []),
+    ...(!onHome
+      ? [{ name: 'Events', href: '/events', Icon: CalendarDays }]
+      : showEvents
+        ? [{ name: 'Events', href: '/#events', Icon: CalendarDays }]
+        : []),
   ];
+  // Marks the link for where we are: a home section, or the events pages.
+  const current = (href: string) =>
+    (onHome && href === `/#${active}`) ||
+    (href === '/events' && pathname.startsWith('/events'))
+      ? ('location' as const)
+      : undefined;
 
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   // Back to the top; focus goes to the page too, so the next Tab starts there.
@@ -142,9 +154,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
                 key={name}
                 href={href}
                 onClick={scrollHere}
-                aria-current={
-                  onHome && href === `/#${active}` ? 'location' : undefined
-                }
+                aria-current={current(href)}
                 className="py-1 text-muted-foreground underline-offset-8 transition-colors hover:text-foreground aria-[current]:text-foreground aria-[current]:underline aria-[current]:decoration-signal aria-[current]:decoration-2"
               >
                 {name}
@@ -269,9 +279,7 @@ export default function Navbar({ showEvents }: { showEvents?: boolean }) {
               onClick={scrollHere}
               aria-label={name}
               title={name}
-              aria-current={
-                onHome && href === `/#${active}` ? 'location' : undefined
-              }
+              aria-current={current(href)}
               className={dockLink}
             >
               <Icon className="size-[1.15rem] shrink-0" aria-hidden />

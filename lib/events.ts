@@ -95,7 +95,10 @@ const cachedEvents = unstable_cache(loadEvents, [EVENTS_TAG], {
 });
 
 export async function getEvents() {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return [];
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    if (process.env.NODE_ENV !== 'development') return [];
+    return (await import('@/lib/mock-events')).mockEvents;
+  }
   return cachedEvents();
 }
 
