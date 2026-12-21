@@ -37,7 +37,13 @@ export function ScreenshotGrid({ shots, label }: { shots: Screenshot[]; label: s
                 height={shot.height}
                 alt={shot.alt}
                 sizes={shot.wide ? '(min-width: 1152px) 1056px, 100vw' : '(min-width: 768px) 520px, 100vw'}
-                className="h-auto max-h-full w-auto max-w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                // Sized by the frame, not the file: on high-DPI screens the
+                // browser picks a version wider than the file and would
+                // otherwise show it at a fraction of the frame.
+                className={cn(
+                  'transition-transform duration-500 group-hover:scale-[1.02]',
+                  shot.wide ? 'h-auto w-full' : 'size-full object-contain'
+                )}
               />
             </button>
             <figcaption className="text-sm text-muted-foreground">{shot.caption}</figcaption>
